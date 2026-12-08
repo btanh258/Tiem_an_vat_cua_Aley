@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T03:48:06Z",
+  "title": "Tiệm ăn vặt của Aley",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "neutral", "displayName": "Xanh trà" },
+      "paper": { "role": "neutral", "displayName": "Giấy kem" },
+      "tomato": { "role": "primary", "displayName": "Đỏ cà chua" },
+      "gold": { "role": "accent", "displayName": "Vàng nắng" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Fraunces", "purpose": "Biển tên, tiêu đề và giá đơn" },
+      "body": { "displayName": "Be Vietnam Pro", "purpose": "Lời thoại, điều khiển và số liệu" }
+    },
+    "shadows": [
+      { "name": "shop-sign", "value": "0 6px 12px #2b1d1b6e", "purpose": "Tách biển hiệu khỏi mái hiên" },
+      { "name": "guest-bubble", "value": "0 5px 14px #34241c65", "purpose": "Giữ lời thoại rõ trên cảnh quầy" }
+    ],
+    "motion": [
+      { "name": "settle", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Khách đến quầy và nút phản hồi" }
+    ],
+    "breakpoints": [
+      { "name": "narrow-bench", "value": "840px" },
+      { "name": "single-column", "value": "675px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Chế biến",
+      "kind": "button",
+      "refersTo": "prepare-button",
+      "description": "Thực hiện bước tiếp theo trong công thức.",
+      "html": "<button class=\"prepare\">Rót trà&nbsp; →</button>",
+      "css": ".prepare { min-height: 43px; padding: 7px 10px; border: 1px solid #2d4935; border-radius: 7px; color: #fff6de; background: #365941; font: 700 .84rem 'Be Vietnam Pro', 'Segoe UI', sans-serif; } .prepare:hover { background: #426a50; }"
+    },
+    {
+      "name": "Phục vụ",
+      "kind": "button",
+      "refersTo": "serve-button",
+      "description": "Giao món khi khay đã đủ.",
+      "html": "<button class=\"serve\">Phục vụ</button>",
+      "css": ".serve { min-height: 43px; padding: 7px 10px; border: 1px solid #682d24; border-radius: 7px; color: #fff2ce; background: #963b2d; font: 700 .84rem 'Be Vietnam Pro', 'Segoe UI', sans-serif; } .serve:hover { background: #ab4b35; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quầy ăn vặt trong hẻm",
+    "overview": "Bức tranh quầy, khách ghé tiệm và món vừa lên khay dẫn nhịp chơi. Biển sơn đỏ, giấy kem và nền xanh trà giữ chung một không khí phố Việt.",
+    "keyCharacteristics": ["Cảnh pixel art", "Góc nhìn trực diện vào quầy", "Phiếu giấy kem", "Hai họ chữ hỗ trợ tiếng Việt"],
+    "rules": [
+      { "name": "Màu theo hành động", "body": "Xanh lá cho chế biến, đỏ cho phục vụ, vàng cho phần thưởng.", "section": "colors" }
+    ],
+    "dos": ["Giữ hình món ăn đủ lớn để nhận ra.", "Bố trí khách và bé mèo đứng trên mép bàn gỗ."],
+    "donts": []
+  }
+}

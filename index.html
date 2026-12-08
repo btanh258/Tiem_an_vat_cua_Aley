@@ -1,1672 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tiệm Ăn Vặt Của Aley</title>
-    
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#222222">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Tiệm Ăn Vặt Của Aley">
-	
-    <style>
-        :root {
-            --bg-color: #fcebd5; --wood-color: #dcb38b; --pink-accent: #f29c9f;
-            --text-color: #5c3a21; --success: #5cb85c; --danger: #d9534f;
-        }
-        body {
-            display: flex; justify-content: center; align-items: center;
-            height: 100dvh; /* Sửa thành dvh */
-            margin: 0; background-color: #222;
-            font-family: 'Segoe UI', Tahoma, sans-serif; color: var(--text-color);
-            overflow: hidden;
-        }
-        #game-container {
-            width: 100vw; height: 100dvh; /* Sửa thành dvh */
-            max-width: 450px;
-            background-color: var(--bg-color);
-            position: relative; overflow: hidden; 
-            display: flex; flex-direction: column;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-        }
-        .modal-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); z-index: 200; display: none;
-            justify-content: center; align-items: center; padding-top: 10px;
-        }
-        .start-box {
-            background: var(--bg-color); padding: 20px; border-radius: 10px;
-            width: 90%; max-width: 360px; border: 4px solid var(--wood-color); text-align: center;
-            box-sizing: border-box; position: relative;
-        }
-        #shop-name-input {
-            width: 100%; padding: 12px; font-size: 1em; border-radius: 8px;
-            border: 2px solid var(--wood-color); margin-bottom: 12px; text-align: center;
-            box-sizing: border-box; outline: none; background: #fff;
-        }
-        .difficulty-container {
-            display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; text-align: left;
-        }
-        .difficulty-label {
-            font-size: 0.85em; font-weight: bold; color: var(--text-color); margin-left: 2px;
-        }
-        .difficulty-options {
-            display: flex; flex-direction: column; gap: 6px;
-        }
-        .diff-card {
-            background: #fff; border: 2px solid var(--wood-color); border-radius: 8px;
-            padding: 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
-            transition: all 0.2s ease; font-size: 0.85em; font-weight: bold; color: var(--text-color);
-        }
-        .diff-card input[type="radio"] {
-            accent-color: var(--danger); cursor: pointer;
-        }
-        .diff-card:hover {
-            background: #fdf5ec;
-        }
-        .diff-card.selected {
-            background: #faebd7;
-            border-color: var(--danger);
-            box-shadow: 0 0 5px rgba(217, 83, 79, 0.3);
-        }
-        .btn-action { background: var(--success); color: white; border: none; padding: 10px; font-size: 1em; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 0 #4cae4c; margin-top: 5px; transition: transform 0.1s; }
-		.btn-action:active { transform: translateY(4px); box-shadow: none; }
-        #header {
-            display: flex; justify-content: space-between; padding: 5px 8px; /* Giảm padding */
-            font-weight: bold; background: #fff; border-bottom: 2px solid var(--pink-accent);
-            align-items: center;
-        }
-        #btn-shop { background: #ffc107; border: 2px solid #e0a800; border-radius: 5px; padding: 4px; font-weight: bold; cursor: pointer; color: #333; animation: pulse 2s infinite; font-size: 0.8em; width: 100%; margin-bottom: 2px;}
-        #btn-menu { background: #17a2b8; border: 2px solid #138496; border-radius: 5px; padding: 4px; font-weight: bold; cursor: pointer; color: white; font-size: 0.75em; width: 100%;}
-        #awning {
-            height: 25px; border-bottom: 4px solid #dcb38b; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            background: repeating-linear-gradient(45deg, var(--pink-accent), var(--pink-accent) 20px, #fff 20px, #fff 40px);
-            display: flex; justify-content: center; align-items: center;
-            font-weight: bold; font-size: 0.9em; color: #333; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
-        }
-        .header-item { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; }
-        .clickable-box {
-            background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px; padding: 4px; cursor: pointer;
-            transition: 0.2s; white-space: nowrap;
-        }
-        .clickable-box:active { background: #e2e6ea; }
-        .money { color: var(--success); font-size: 1.1em; font-weight: bold; }
-        #btn-shop { background: #ffc107; border: 2px solid #e0a800; border-radius: 5px; padding: 6px; font-weight: bold; cursor: pointer; color: #333; animation: pulse 2s infinite; font-size: 0.8em; width: 100%; margin-bottom: 3px;}
-        #btn-menu { background: #17a2b8; border: 2px solid #138496; border-radius: 5px; padding: 4px; font-weight: bold; cursor: pointer; color: white; font-size: 0.75em; width: 100%;}
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); background: #ffeb3b; } 100% { transform: scale(1); } }
-        .float-text {
-            position: absolute; top: 40px; right: 20%; font-weight: bold; font-size: 1.3em;
-            animation: floatUp 1.5s forwards ease-out; pointer-events: none; z-index: 100;
-        }
-        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-40px); } }
-        #awning {
-            height: 30px; border-bottom: 4px solid #dcb38b; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            background: repeating-linear-gradient(45deg, var(--pink-accent), var(--pink-accent) 20px, #fff 20px, #fff 40px);
-            display: flex; justify-content: center; align-items: center;
-            font-weight: bold; font-size: 1em; color: #333; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
-        }
-        #day-badge { background: var(--danger); color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.75em; margin-left: 8px; border: 2px solid #fff; }
-        /* --- ĐẠI TU GIAO DIỆN CỬA HÀNG & NHÂN VẬT --- */
-        #customer-area { 
-            height: 220px; /* Tăng không gian chiều cao để không bị chật */
-            background: linear-gradient(to bottom, #fdf5ec 40%, #e2c29f 100%); 
-            flex-shrink: 0; 
-            display: flex; flex-direction: column; position: relative;
-            border-bottom: 4px solid #8b5a2b;
-            overflow: hidden;
-        }
-        /* Quầy bán hàng */
-        .shop-counter {
-            position: absolute; bottom: 0; left: 0; width: 100%; height: 45px;
-            background: linear-gradient(to bottom, #dcb38b, #a87245);
-            border-top: 5px solid #8b5a2b; z-index: 10;
-            box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
-        }
-        /* Nhân viên (Đứng sau quầy) */
-        .staff-char {
-            position: absolute; bottom: 35px; right: 20px;
-            font-size: 4.0em; /* Tăng kích thước từ 3.2em lên 3.8em */
-            z-index: 5;
-            transform: scaleX(-1); 
-            animation: idleBounce 2s infinite alternate ease-in-out;
-			
-			/* THÊM 2 DÒNG NÀY ĐỂ BẤM MƯỢT MÀ KHÔNG BỊ CHỚP SÁNG */
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Khách hàng (Đứng trước quầy) */
-        #customer-avatar {
-            position: absolute; bottom: 5px; left: -100px; /* Bắt đầu từ ngoài màn hình */
-            font-size: 4em; z-index: 15; /* Trước quầy */
-            transition: transform 0.3s;
-            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
-        }
-        /* Cập nhật vị trí UI bay lơ lửng */
-        #bubble { 
-            position: absolute !important; top: 8px; left: 50%; transform: translateX(-50%);
-            z-index: 20; width: 92%; max-width: 400px; /* Mở rộng tối đa bề ngang box chữ */
-            background: white; padding: 6px 10px; border-radius: 15px; border: 2px solid var(--wood-color); 
-            text-align: center; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
-            min-height: 35px; font-style: italic; color: #444; font-size: 0.85em; 
-        }
-        #patience-container {
-            position: absolute !important; top: 95px; left: 50%; transform: translateX(-50%); /* Đẩy xuống tránh chữ */
-            z-index: 20; width: 120px; height: 12px;
-            background: #ddd; border: 1px solid #aaa; border-radius: 6px; overflow: hidden; display: none; 
-        }
-        #patience-bar { width: 100%; height: 100%; background: var(--success); transition: width 0.1s linear, background 0.3s; }
-        #customer-name {
-            position: absolute !important; top: 110px; left: 50%; transform: translateX(-50%); /* Đẩy tên xuống theo thanh kiên nhẫn */
-            z-index: 20; font-weight: bold; color: var(--danger); font-size: 0.95em;
-            background: rgba(255,255,255,0.85); padding: 2px 8px; border-radius: 10px; white-space: nowrap;
-        }
-        #review-box { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255,255,255,0.95); padding: 12px; border-radius: 10px; border: 2px dashed #ffc107; text-align: center; font-weight: bold; display: none; z-index: 30; font-size: 0.95em; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        
-        /* HIỆU ỨNG ĐI LẠI */
-        .walk-in { animation: walkInAnim 1.2s forwards ease-out; }
-        .walk-out-happy { animation: walkOutHappyAnim 1.5s forwards ease-in; }
-        .walk-out-angry { animation: walkOutAngryAnim 1.5s forwards ease-in; }
-        
-        @keyframes walkInAnim {
-            0% { left: -100px; transform: rotate(-10deg); }
-            25% { transform: rotate(10deg) translateY(-15px); }
-            50% { transform: rotate(-10deg); }
-            75% { transform: rotate(10deg) translateY(-15px); }
-            100% { left: 8%; transform: rotate(0); }
-        }
-        @keyframes walkOutHappyAnim {
-            0% { left: 8%; transform: rotate(0); }
-            25% { transform: rotate(10deg) translateY(-15px); }
-            50% { transform: rotate(-10deg); }
-            75% { transform: rotate(10deg) translateY(-15px); }
-            100% { left: 120%; transform: rotate(20deg); }
-        }
-        @keyframes walkOutAngryAnim {
-            0% { left: 8%; transform: scaleX(-1); }
-            25% { transform: scaleX(-1) rotate(-10deg) translateY(-15px); }
-            50% { transform: scaleX(-1) rotate(10deg); }
-            100% { left: -100px; transform: scaleX(-1) rotate(-15deg); }
-        }
-        @keyframes idleBounce { 0% { transform: scaleX(-1) translateY(0); } 100% { transform: scaleX(-1) translateY(-6px); } }
-		.counter-section { background: var(--wood-color); margin: 2px 6px; padding: 4px; border-radius: 8px; border: 2px solid #b88a5d; } /* Giảm margin, padding */
-        .section-title { font-size: 0.7em; background: #fff; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 2px; font-weight: bold; }
-		.grid-layout { display: flex; gap: 4px; justify-content: space-around; flex-wrap: wrap; }
-        .item-btn { background: #fff; border: 2px solid #b88a5d; border-radius: 8px; padding: 4px 2px; cursor: pointer; text-align: center; flex: 1; min-width: 45px; font-size: 0.75em; position: relative; transition: 0.1s; user-select: none; }
-		.item-btn:active { transform: scale(0.92); background: #eee; }
-        .item-btn span { font-size: 1.6em; display: block; margin-bottom: 2px; }
-        .qty-badge { position: absolute; top: -6px; right: -6px; background: var(--danger); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.8em; line-height: 20px; font-weight: bold; border: 1px solid #fff; }
-        #fryer-container { background: #333; padding: 8px; border-radius: 10px; margin-top: 5px; display: flex; flex-direction: column; align-items: center; border: 3px solid #555; cursor: pointer; }
-        #fryer-oil { width: 100%; height: 35px; background: #e6a100; border-radius: 5px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); } /* Giảm chiều cao bếp từ 45px xuống 35px */
-		.bubbles { position: absolute; bottom: -10px; width: 100%; height: 100%; background-image: radial-gradient(#fff 15%, transparent 16%); background-size: 15px 15px; animation: boil 1s infinite linear; opacity: 0; }
-        @keyframes boil { 100% { background-position: 0 -15px; } }
-        #fryer-item-visual { font-size: 1.8em; z-index: 2; display: none; }
-        #fryer-status { color: white; font-weight: bold; margin-top: 4px; font-size: 0.8em; }
-        #fryer-progress { width: 100%; height: 6px; background: #555; margin-top: 4px; border-radius: 3px; }
-        #fryer-bar { width: 0%; height: 100%; background: var(--success); border-radius: 3px; }
-        #prep-area { display: flex; justify-content: space-between; padding: 4px 8px; background: #e6c8a6; flex: 1; align-items: stretch; }
-		.tray-zone { width: 48%; background: rgba(255,255,255,0.6); border: 2px dashed #b88a5d; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; font-weight: bold; color: #888; padding: 6px 2px; text-align: center; font-size: 0.9em; }
-        .tray-content { margin-top: 4px; font-size: 1em; color: #333; }
-        .tray-cost { font-size: 0.8em; color: var(--success); margin-bottom: 6px; min-height: 14px; font-weight: bold; }
-        .btn-clear { background: var(--danger); color: white; border: none; border-radius: 6px; padding: 6px 4px; font-size: 0.8em; font-weight: bold; cursor: pointer; margin-top: auto; width: 90%; }
-        .action-row { padding: 4px 8px 8px 8px; background: var(--bg-color); text-align: center; }
-		.modal-overlay-in-game { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 50; display: none; justify-content: center; align-items: center; }
-        .modal-box { background: rgba(255,255,255,0.98); width: 92%; max-width: 400px; max-height: 85vh; border-radius: 10px; padding: 15px; overflow-y: auto; text-align: left; border: 3px solid #ffc107; box-shadow: 0px 10px 20px rgba(0,0,0,0.5); display: flex; flex-direction: column; box-sizing: border-box; }
-        .shop-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding: 10px 0; font-size: 0.9em; }
-        .shop-btn { color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center;}
-        .close-btn { background: var(--danger); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; margin-top: 15px; font-weight: bold; cursor: pointer; font-size: 1.05em; flex-shrink: 0;}
-        .food-raw { filter: grayscale(50%) brightness(1.2); }
-        .food-cooked { filter: brightness(1.1) saturate(1.5) drop-shadow(0 0 5px gold); }
-        .food-burned { filter: grayscale(100%) brightness(0.2); }
-
-		        /* --- CSS THÚ CƯNG --- */
-        #pet-cat {
-            position: absolute;
-            /* Đã xóa dòng bottom: 150px; và font-size: 2.2em; ở đây */
-            left: 50%;
-            cursor: pointer;
-            z-index: 45; /* Đẩy z-index lên 45 để mèo không bao giờ bị khuất */
-            transition: transform 0.2s, top 2s ease-in-out, left 2s ease-in-out;
-            user-select: none;
-            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3));
-			
-			/* XÓA DẢI SÁNG KHI BẤM */
-            outline: none;
-            -webkit-tap-highlight-color: transparent;
-            
-            /* ÉP Ô CHỨA VỪA KHÍT VỚI KÍCH THƯỚC ẢNH */
-            width: fit-content;
-            height: fit-content;
-            line-height: 0; /* Xóa khoảng trống thừa dưới chân ảnh */
-        }
-
-        .cat-heart {
-            position: absolute;
-            font-size: 1.5em;
-            color: #ff4d4d;
-            animation: floatHeart 1s ease-out forwards;
-            pointer-events: none;
-            z-index: 46; /* Hình trái tim nổi lên trên con mèo */
-        }
-        @keyframes floatHeart {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
-        }
-		
-		/* --- HIỆU ỨNG BÚA GÕ KHÁCH --- */
-        .hammer-bonk {
-            position: absolute;
-            font-size: 0.8em; 
-            top: -30px; 
-            right: -45px;
-            z-index: 30;
-            transform-origin: bottom left; 
-            /* Tăng thời gian lên 0.5s và dùng ease-in để búa đập có lực hơn */
-            animation: bonkAnim 0.5s ease-in forwards;
-            pointer-events: none; 
-        }
-        @keyframes bonkAnim {
-            0% { transform: rotate(45deg); opacity: 1; } 
-            25% { transform: rotate(75deg); } /* Búa nhướn ra sau lấy đà, câu giờ đợi âm thanh */
-            50% { transform: rotate(-50deg); } /* Giáng mạnh xuống (trùng khớp với lúc tiếng boong vang lên) */
-            80% { transform: rotate(-50deg); opacity: 1; } 
-            100% { transform: rotate(-50deg); opacity: 0; } 
-        }
-
-	
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b332b">
+  <meta name="description" content="Ghé quán của Aley, pha một ly trà chanh và mở tiệm ăn vặt của riêng bạn.">
+  <title>Tiệm ăn vặt của Aley</title>
+  <link rel="stylesheet" href="art/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+  <script src="ui.js" defer></script>
 </head>
 <body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-paw" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.98 10.7c2.4 0 3.12 2.45 5.16 4.09 1.2.96 2.14 2.2 1.63 3.8-.46 1.45-2.34 1.7-3.67 1.13-1.13-.48-2.09-.69-3.12-.69-1.02 0-1.99.21-3.12.69-1.33.57-3.21.32-3.67-1.13-.51-1.6.43-2.84 1.63-3.8 2.04-1.64 2.76-4.09 5.16-4.09Z"/><ellipse cx="4.5" cy="10" rx="2" ry="2.9" transform="rotate(-27 4.5 10)"/><ellipse cx="9.2" cy="6.4" rx="2.1" ry="3" transform="rotate(-13 9.2 6.4)"/><ellipse cx="14.8" cy="6.4" rx="2.1" ry="3" transform="rotate(13 14.8 6.4)"/><ellipse cx="19.5" cy="10" rx="2" ry="2.9" transform="rotate(27 19.5 10)"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M12 7a6 6 0 0 0-5-2H3v14h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4V5h-4a6 6 0 0 0-5 2Zm0 0v14M6 9h2m-2 4h2m8-4h2m-2 4h2"/></symbol>
+    <symbol id="icon-basket" viewBox="0 0 24 24"><path d="m3 10 2.2 9h13.6l2.2-9H3Zm4 0 3-6m7 6-3-6M9 13v3m6-3v3M2 10h20"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0 5 6m0-6-5 6"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.6 2.1c-1 .6-1.3 1-1.3 2M12 16.5h.01"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.5 1 6.3-5.5-3-5.5 3 1-6.3L3 9.6l6.3-.9L12 3Z"/></symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6m-3-3v6"/></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="icon-tea" viewBox="0 0 24 24"><path d="M5 8h14l-2 12H7L5 8Zm-1 0h16M13 8l2-5 4-1M7 13h10"/></symbol>
+    <symbol id="icon-fry" viewBox="0 0 24 24"><path d="M3 13h15a7 7 0 0 1-7 6h-1a7 7 0 0 1-7-6Zm15 0 3-2m-13-1c-1-1-1-2 0-3m4 3c-1-1-1-2 0-4m4 4c-1-1-1-2 0-3"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="icon-plate" viewBox="0 0 24 24"><path d="M2 19h20M4 16h16a8 8 0 0 0-16 0Zm8-8V6m-2 0h4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M10 10h.01M14 10h.01M17 10h.01M8 14h8"/></symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6m-6 4h6m-6 4h3M3 8h4m-4 4h4m-4 4h4"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20 4.9 13A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.1 13L12 20Z"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-17-7 14 14m0-14L5 19"/></symbol>
+  </svg>
 
-    <div id="game-container">
-        
-        <!-- MÀN HÌNH BẮT ĐẦU -->
-        <div id="start-screen" class="modal-overlay" style="display: flex;">
-            <div class="start-box">
-                <h1 style="color: var(--danger); margin-top:0; font-size: 1.6em;">TIỆM ĂN VẶT</h1>
-                <p style="color: #555; margin-bottom: 12px; font-size: 0.9em;">Chào cô chủ nhỏ! Bắt đầu kinh doanh nhé.</p>
-                
-                <input type="text" id="shop-name-input" placeholder="Tên tiệm (VD: Trà Chanh Của Aley)" />
-                
-                <div class="difficulty-container">
-                    <span class="difficulty-label">Chọn chế độ chơi:</span>
-                    <div class="difficulty-options">
-                        <label class="diff-card selected" onclick="selectDifficulty(this, 'peaceful')">
-                            <input type="radio" name="diff" value="peaceful" checked>
-                            <span>🌻 Bình yên <small style="display:block; font-weight:normal; color:#666;">Tiền thuê tăng nhẹ mỗi ngày</small></span>
-                        </label>
-                        <label class="diff-card" onclick="selectDifficulty(this, 'easy')">
-                            <input type="radio" name="diff" value="easy">
-                            <span>☕ Dễ <small style="display:block; font-weight:normal; color:#666;">Tiền thuê tăng mỗi ngày và có phạt</small></span>
-                        </label>
-                        <label class="diff-card" onclick="selectDifficulty(this, 'hard')">
-                            <input type="radio" name="diff" value="hard">
-                            <span>🔥 Khó <small style="display:block; font-weight:normal; color:#666;">Tiền thuê tăng mạnh mỗi ngày và có phạt nặng</small></span>
-                        </label>
-                    </div>
-                </div>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="brand" aria-hidden="true">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-paw"/></svg></span>
+        <span>Aley<span class="brand-subtitle">TIỆM ĂN VẶT</span></span>
+      </div>
+      <nav class="tools" aria-label="Công cụ của tiệm">
+        <button type="button" class="tool" data-open="recipes" aria-label="Thực đơn" title="Thực đơn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg><span>Thực đơn</span>
+        </button>
+        <button type="button" class="tool" data-open="stock" aria-label="Kho hàng" title="Kho hàng">
+          <svg class="icon" aria-hidden="true"><use href="#icon-basket"/></svg><span>Kho hàng</span>
+        </button>
+        <button type="button" class="tool icon-tool" id="sound-button" data-action="sound" aria-label="Âm thanh" aria-pressed="false" title="Bật âm thanh">
+          <svg class="icon" aria-hidden="true"><use id="sound-icon" href="#icon-muted"/></svg>
+        </button>
+        <button type="button" class="tool icon-tool" data-open="help" aria-label="Cách chơi" title="Cách chơi">
+          <svg class="icon" aria-hidden="true"><use href="#icon-help"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-                <button class="btn-action" onclick="startGame()">BẮT ĐẦU KINH DOANH</button>
-            
-			</div>
+  <main class="shop" id="shop">
+    <div class="status-strip">
+      <div class="shift-status">
+        <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
+        <span id="shift-label">Ca 1</span>
+        <span class="status-separator" aria-hidden="true"></span>
+        <button type="button" class="shift-progress" data-open="journal" aria-label="Nhật ký và tiến độ ca">
+          <span class="shift-meter" id="shift-meter" aria-hidden="true"></span>
+          <span id="shift-count">0/5 đơn</span>
+        </button>
+      </div>
+      <div class="shop-balance">
+        <div class="status-stat" title="Uy tín của tiệm">
+          <svg class="icon status-star" aria-hidden="true"><use href="#icon-star"/></svg>
+          <span class="sr-only">Uy tín</span><span id="reputation">0</span>
         </div>
-
-        <!-- THÔNG BÁO TÙY CHỈNH -->
-        <div id="custom-alert-screen" class="modal-overlay" style="z-index: 300;">
-            <div class="start-box" id="custom-alert-box" style="border-color: var(--success); max-width: 300px;">
-                <h2 id="custom-alert-title" style="color: var(--success); margin-top:0;">THÔNG BÁO</h2>
-                <p id="custom-alert-msg" style="margin: 15px 0; font-size: 1em; line-height: 1.4; color: #333;"></p>
-                <button class="btn-action" id="custom-alert-btn" style="background: var(--success);" onclick="closeCustomAlert()">OK, HIỂU RỒI</button>
-            </div>
+        <div class="status-stat cash-stat" title="Tiền trong quỹ">
+          <svg class="icon status-coin" aria-hidden="true"><use href="#icon-coin"/></svg>
+          <span class="sr-only">Tiền trong quỹ</span><span id="cash">0 ₫</span>
         </div>
-
-        <!-- MÀN HÌNH XÁC NHẬN CHƠI LẠI TRONG GAME -->
-        <div id="confirm-reset-screen" class="modal-overlay-in-game" style="z-index: 400;">
-            <div class="modal-box" style="text-align: center; max-width: 320px; border-color: var(--danger);">
-                <h3 style="color: var(--danger); margin-top: 0;">⚠️ XÁC NHẬN CHƠI LẠI</h3>
-                <p style="margin: 15px 0; font-size: 0.95em; line-height: 1.4;">Bạn có chắc muốn xóa toàn bộ tiến trình để chơi lại từ đầu không?</p>
-                <div style="display: flex; gap: 10px; margin-top: 10px;">
-                    <button class="btn-action" style="background: var(--danger); margin-top: 0;" onclick="executeReset()">Đồng ý</button>
-                    <button class="btn-action" style="background: #888; box-shadow: 0 4px 0 #666; margin-top: 0;" onclick="closeConfirmReset()">Hủy</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MÀN HÌNH PHÁ SẢN -->
-        <div id="bankruptcy-screen" class="modal-overlay">
-            <div class="start-box" style="border-color: var(--danger);">
-                <h1 style="color: var(--danger); margin-top:0;">PHÁ SẢN! 😭</h1>
-                <p style="font-size:1.1em;">Tiệm của bạn đã âm vốn.</p>
-                <div style="background:#ffeeba; padding:10px; border-radius:8px; margin: 15px 0;">
-                    <p style="margin:5px 0;">Số nợ hiện tại: <b id="bankrupt-debt" style="color:var(--danger)">0đ</b></p>
-                    <p style="margin:5px 0;">Trụ được đến ngày: <b id="bankrupt-day"></b></p>
-                </div>
-                <button class="btn-action" style="background:var(--danger)" onclick="localStorage.removeItem('tiemAnVat_saveData'); location.reload();">CHƠI LẠI TỪ ĐẦU</button>
-            </div>
-        </div>
-
-        <!-- MÀN HÌNH TỔNG KẾT NGÀY -->
-        <div id="day-end-screen" class="modal-overlay">
-            <div class="start-box">
-                <h2 style="color: var(--success); margin-top:0;">KẾT THÚC NGÀY <span id="summary-day"></span></h2>
-                <p style="margin:5px 0;">Khách đã phục vụ: <b id="summary-customers"></b></p>
-                <p style="margin:5px 0;">Doanh thu: <b id="summary-income" style="color:var(--success)"></b></p>
-                <p style="margin:5px 0;">Tiền phạt: <b id="summary-penalty" style="color:var(--danger)">0đ</b></p>
-                <p style="margin:5px 0;">Tiền mặt bằng: <b id="summary-rent" style="color:var(--danger)">0đ</b></p>
-                <hr>
-                <p style="margin:10px 0;">Quỹ quán hiện tại: <b id="summary-total" style="color:blue; font-size:1.2em;"></b></p>
-                <p style="font-size:0.85em; color:#888;">Đánh giá quán: <b id="summary-stars"></b> ⭐</p>
-                <button class="btn-action" onclick="startNextDay()">BẮT ĐẦU NGÀY MỚI</button>
-            </div>
-        </div>
-
-        <!-- Header -->
-        <div id="header">
-            <div class="header-item" style="flex: 1.2;">
-                <button id="btn-shop" onclick="openShop()">🛒 NHẬP HÀNG</button>
-                <button id="btn-menu" onclick="openMenu()">📜 BẢNG GIÁ</button>
-            </div>
-            <!-- Sửa lại phần tử này trong <div id="header"> -->
-			<div class="header-item" style="flex: 1.5; flex-direction: row; gap: 5px;">
-			    <div style="display: flex; flex-direction: column; align-items: center;">
-			        <span style="font-size: 0.75em; color: gray;">Quỹ Quán</span>
-			        <span class="money" id="money">100.000đ</span>
-			    </div>
-			    <!-- Nút Bật/Tắt Âm Thanh -->
-			    <button id="btn-sound" onclick="toggleSound()" style="background: #28a745; color: white; border: none; border-radius: 5px; padding: 4px; font-weight: bold; cursor: pointer; font-size: 1.2em;">🔊</button>
-			</div>
-			
-            <div class="header-item clickable-box" onclick="openHistory()" title="Nhấn để xem Lịch sử" style="flex: 1;">
-                <span>⭐ <span id="star-rating">5.0</span></span>
-                <span style="font-size: 0.7em; text-decoration: underline;"><span id="review-count">0</span> đánh giá</span>
-            </div>
-        </div>
-        <div id="awning">
-            <span id="awning-text">Tiệm Ăn Vặt Khởi Nghiệp</span> 
-            <span id="day-badge">Ngày 1</span>
-            <!-- Thêm đồng hồ đếm ngược -->
-            <span id="time-badge" style="background:#17a2b8; color:white; padding:2px 6px; border-radius:10px; font-size:0.75em; margin-left:5px; border:2px solid #fff; display:none;">⏳ 200s</span>
-        </div>
-		
-		<!-- Thú cưng Mèo -->
-        <div id="pet-cat" onclick="interactWithCat()" style="top: 200px; left: 50px;">
-            <img id="cat-img" src="meo-chibi.png" style="height: 45px; width: auto; pointer-events: none;">
-        </div>
-		
-        <!-- KHU VỰC CỬA HÀNG VÀ KHÁCH -->
-        <div id="customer-area">
-            <div id="review-box" onclick="openHistory()"></div>
-            
-            <div id="bubble"></div>
-            <div id="patience-container"><div id="patience-bar"></div></div>
-            <div id="customer-name"></div>
-
-            <!-- Khách hàng -->
-            <div id="customer-avatar" style="display: none; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="bonkCustomer()">🙎‍♂️</div>
-            
-            <!-- Quầy bán hàng -->
-            <div class="shop-counter"></div>
-            
-            <!-- Nhân viên đứng bếp -->
-			<div class="staff-char" onclick="callCatToOwner()">
-				<img src="co-chu.png" style="height: 85px; width: auto; pointer-events: none;">
-			</div>
-        </div>
-
-        <!-- Quầy Nước -->
-        <div class="counter-section">
-            <div class="section-title">1. QUẦY NƯỚC (Lấy Ly -> Rót Trà)</div>
-            <div class="grid-layout" style="margin-bottom: 5px;">
-                <div class="item-btn" onclick="addCup('S')"><span>🥛</span>Ly S <div class="qty-badge" id="qty-cupS">0</div></div>
-                <div class="item-btn" onclick="addCup('M')"><span>🥤</span>Ly M <div class="qty-badge" id="qty-cupM">0</div></div>
-                <div class="item-btn" onclick="addCup('L')"><span>🧋</span>Ly L <div class="qty-badge" id="qty-cupL">0</div></div>
-            </div>
-            <div class="grid-layout">
-                <div class="item-btn" onclick="addTea('Trà Chanh')"><span>🍋</span>Trà Chanh <div class="qty-badge" id="qty-traChanh">0</div></div>
-                <div class="item-btn" onclick="addTea('Trà Tắc')"><span>🍊</span>Trà Tắc <div class="qty-badge" id="qty-traTac">0</div></div>
-            </div>
-        </div>
-
-        <!-- Quầy Chiên -->
-        <div class="counter-section">
-            <div class="section-title">2. LẤY XIÊN SỐNG (Bấm thả vào bếp)</div>
-            <div class="grid-layout">
-                <div class="item-btn" onclick="putInFryer('Cá viên', '🍡')"><span>🍡</span>Cá viên <div class="qty-badge" id="qty-caVien">0</div></div>
-                <div class="item-btn" onclick="putInFryer('Bò viên', '🧆')"><span>🧆</span>Bò viên <div class="qty-badge" id="qty-boVien">0</div></div>
-                <div class="item-btn" onclick="putInFryer('Tôm viên', '🍤')"><span>🍤</span>Tôm viên <div class="qty-badge" id="qty-tomVien">0</div></div>
-                <div class="item-btn" onclick="putInFryer('Cá nhỏ', '🐟')"><span>🐟</span>Cá nhỏ <div class="qty-badge" id="qty-caNho">0</div></div>
-            </div>
-            <div class="section-title" style="margin-top:6px;">3. BẾP CHIÊN DẦU SÔI (Đợi vàng thì vớt)</div>
-            <div id="fryer-container" onclick="takeOutFryer()">
-                <div id="fryer-oil">
-                    <div class="bubbles" id="oil-bubbles"></div>
-                    <span id="fryer-item-visual">🍡</span>
-                </div>
-                <div id="fryer-progress"><div id="fryer-bar"></div></div>
-                <div id="fryer-status">Bếp trống</div>
-            </div>
-        </div>
-
-        <!-- Khay phục vụ -->
-        <div id="prep-area">
-            <div class="tray-zone">
-                Khay Nước
-                <div class="tray-content" id="current-drink">...</div>
-                <div class="tray-cost" id="drink-cost"></div>
-                <button class="btn-clear" onclick="clearDrinkTray()">Thu hồi/Xóa</button>
-            </div>
-            <div class="tray-zone">
-                Khay Đồ Chiên
-                <div class="tray-content" id="current-food">...</div>
-                <div class="tray-cost" id="food-cost"></div>
-                <button class="btn-clear" onclick="clearFoodTray()">Thu hồi/Đổ</button>
-            </div>
-        </div>
-        <div class="action-row">
-            <button class="btn-action" style="margin-top:0; padding:15px;" id="btn-serve" onclick="serveCustomer()">✅ GIAO HÀNG & NHẬN TIỀN</button>
-        </div>
-        
-        <!-- Modals trong game -->
-        <div id="shop-modal" class="modal-overlay-in-game">
-            <div class="modal-box">
-                <h2 style="margin-top:0; color:var(--danger); text-align:center; font-size:1.4em;">🛒 CHỢ ĐẦU MỐI</h2>
-                <p style="text-align:center; color:#555; margin:5px 0;">Tiền quỹ: <b id="shop-money" style="color:var(--success)">100.000đ</b></p>
-                <div style="background:#fff3cd; padding:6px; border-radius:5px; text-align:center; color:#856404; font-size:0.85em; margin-bottom:10px;">⏳ Thời gian đang tạm dừng...</div>
-                
-                <div id="shop-items-container" style="flex:1; overflow-y:auto; padding-right:5px;"></div>
-                
-                <div style="margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 5px; text-align: center; border: 2px dashed #b88a5d; flex-shrink:0;">
-                    <div style="font-size: 1.05em; font-weight: bold; margin-bottom: 5px;">Tổng thanh toán: <span id="cart-total" style="color: var(--danger); font-size: 1.2em;">0đ</span></div>
-                    <button id="btn-checkout" class="btn-action" style="margin-top: 0; background: var(--success);" onclick="checkoutCart()">✅ CHỐT ĐƠN</button>
-                </div>
-                <button class="close-btn" onclick="closeShop()">Đóng Chợ & Về Bán</button>
-            </div>
-        </div>
-
-        <div id="menu-modal" class="modal-overlay-in-game">
-            <div class="modal-box">
-                <h2 style="margin-top:0; color:var(--danger); text-align:center;">📜 BẢNG GIÁ</h2>
-                <div id="menu-items" style="flex:1; overflow-y:auto;"></div>
-                
-                <!-- Nút mở Báo Cáo Doanh Thu -->
-                <button class="btn-action" style="background: #17a2b8; box-shadow: 0 4px 0 #138496; margin-top: 15px;" onclick="openReport()">📊 Xem Báo Cáo Doanh Thu</button>
-                <button class="close-btn" style="margin-top: 5px;" onclick="closeMenu()">Đóng</button>
-            </div>
-        </div>
-
-		<!-- MÀN HÌNH BÁO CÁO DOANH THU -->
-        <div id="report-modal" class="modal-overlay-in-game">
-            <div class="modal-box">
-                <h2 style="margin-top:0; color:var(--danger); text-align:center;">📊 BÁO CÁO DOANH THU</h2>
-                <div style="background:#fff3cd; padding:8px; border-radius:5px; text-align:center; color:#856404; font-size:0.9em; margin-bottom:10px;">⏳ Game đang tạm dừng...</div>
-                <div id="report-list" style="flex:1; overflow-y:auto; padding-right:5px;"></div>
-                <button class="close-btn" onclick="closeReport()">Đóng Báo Cáo</button>
-            </div>
-        </div>
-		
-        <div id="history-modal" class="modal-overlay-in-game">
-            <div class="modal-box">
-                <h2 style="margin-top:0; color:var(--danger); text-align:center;">📖 LỊCH SỬ ĐÁNH GIÁ</h2>
-                <div style="background:#fff3cd; padding:8px; border-radius:5px; text-align:center; color:#856404; font-size:0.9em; margin-bottom:10px;">⏳ Game đang tạm dừng...</div>
-                <div id="history-list" style="flex:1; overflow-y:auto;"></div>
-                <button class="btn-action" style="background: var(--danger); box-shadow: 0 4px 0 #b52b27; margin-top: 10px; margin-bottom: 5px;" onclick="resetSaveData()">🔄 Chơi lại từ đầu</button>
-                <button class="close-btn" style="margin-top: 5px;" onclick="closeHistory()">Đóng</button>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <script>
-        let money = 100000;
-        let totalStars = 0, totalReviews = 0;
-        let reviewHistory = []; 
-		let revenueHistory = []; // <--- THÊM DÒNG NÀY ĐỂ LƯU DOANH THU
-        let isShopOpen = false, hasStartedSelling = false;
-		
-		let currentCustomerFace = ""; // Lưu khuôn mặt hiện tại của khách
-        
-        let currentDay = 1;
-        let totalCustomersToday = 0; // Tổng số khách ghé quán
-        let leftCustomersToday = 0;  // Số khách tức giận bỏ đi
-        let incomeToday = 0;
-        
-        let dayTime = 200; // Thời lượng 1 ngày (200 giây)
-        let dayInterval = null; // Bộ đếm ngược thời gian ngày
-        let isDayEnded = false;
-		let isTabPaused = false;
-
-		// --- HỆ THỐNG ÂM THANH MỚI (Dùng file Local) ---
-		let isSoundOn = true; 
-		
-		// Nhạc nền 
-		const bgm = new Audio('nhac-nen.mp3'); // Thay tên file đúng với file bạn tải về
-		bgm.loop = true;
-		bgm.volume = 0.2; 
-		
-		// Khai báo tiếng mèo kêu
-		const sfxMeow = new Audio('meo-meo.mp3');
-		
-		// Các hiệu ứng âm thanh (SFX)
-		const sfxMoney = new Audio('thu-tien.mp3'); 
-		const sfxPour = new Audio('rot-nuoc.mp3'); 
-		
-		const sfxFry = new Audio('chien-xao.mp3'); 
-		sfxFry.loop = true; 
-		sfxFry.volume = 0.5;
-		
-		const sfxFail = new Audio('bip-loi.mp3');
-		
-		const sfxBoong = new Audio('boong.mp3');
-		// ... (Phần code hàm toggleSound và playSFX giữ nguyên như cũ)
-		
-		function toggleSound() {
-		    isSoundOn = !isSoundOn;
-		    document.getElementById('btn-sound').innerText = isSoundOn ? "🔊" : "🔇";
-		    
-		    if (isSoundOn) {
-		        bgm.play().catch(e => console.log("Chưa thể phát nhạc nền:", e));
-		    } else {
-		        bgm.pause();
-		        sfxFry.pause(); // Tắt luôn tiếng chiên nếu đang chiên
-		    }
-		}
-		
-		// Hàm phát hiệu ứng âm thanh (Nhân bản để không bị delay khi phát liên tục)
-		function playSFX(audioObj) {
-		    if (isSoundOn) {
-		        let soundClone = audioObj.cloneNode(); // Tạo một bản sao mới của âm thanh
-		        soundClone.volume = audioObj.volume;   // Giữ nguyên mức âm lượng gốc
-		        soundClone.play().catch(e => console.log(e));
-		    }
-		}
-
-
-		function startDayTimer() {
-            document.getElementById('time-badge').style.display = 'inline-block';
-            document.getElementById('time-badge').innerText = `⏳ ${dayTime}s`;
-            clearInterval(dayInterval);
-            dayInterval = setInterval(() => {
-                if (isShopOpen || isDayEnded || isTabPaused) return; // Dừng đồng hồ khi mở chợ hoặc hết ngày
-                dayTime--;
-                document.getElementById('time-badge').innerText = `⏳ ${dayTime}s`;
-                if (dayTime <= 0) {
-                    clearInterval(dayInterval);
-                    endDay(); // Hết giờ thì tự động kết thúc ngày
-                }
-            }, 1000);
-        }
-
-        let difficulty = "peaceful"; 
-        let baseRent = 20000; 
-        let currentRent = baseRent;
-        let penaltyToday = 0; 
-
-        let cart = {}; 
-
-        let inv = { cupS: 0, cupM: 0, cupL: 0, traChanh: 0, traTac: 0, caVien: 0, boVien: 0, tomVien: 0, caNho: 0 };
-        const itemsInfo = {
-            cupS: { name: "Ly S", cost: 1000, sell: 2000, qtyId: "qty-cupS" },
-            cupM: { name: "Ly M", cost: 1500, sell: 5000, qtyId: "qty-cupM" },
-            cupL: { name: "Ly L", cost: 2000, sell: 7000, qtyId: "qty-cupL" },
-            traChanh: { name: "Cốt Trà Chanh", cost: 3000, sell: 10000, qtyId: "qty-traChanh" },
-            traTac: { name: "Cốt Trà Tắc", cost: 3000, sell: 13000, qtyId: "qty-traTac" },
-            caVien: { name: "Xiên Cá viên", cost: 4000, sell: 10000, qtyId: "qty-caVien" },
-            boVien: { name: "Xiên Bò viên", cost: 5000, sell: 15000, qtyId: "qty-boVien" },
-            tomVien: { name: "Xiên Tôm viên", cost: 6000, sell: 15000, qtyId: "qty-tomVien" },
-            caNho: { name: "Cá nhỏ", cost: 4000, sell: 15000, qtyId: "qty-caNho" }
-        };
-
-        let currentOrder = { drink: "", food: "", price: 0, text: "" };
-        let prep = { cup: "", tea: "", food: "", foodState: 0 }; 
-        let isWaiting = false;
-        let fryerItem = null, fryerEmoji = "", fryerTimer = 0, fryerInterval = null, fryerState = 0;
-
-        const namesData = [
-            { n: "Minh Tuấn", g: "M" }, { n: "Hải Đăng", g: "M" }, { n: "Quốc Bảo", g: "M" }, { n: "Văn Nam", g: "M" }, { n: "Tuấn Hưng", g: "M" },
-            { n: "James", g: "M" }, { n: "Faraz", g: "M" }, { n: "Hamoud", g: "M" }, { n: "Tuấn Anh", g: "M" }, { n: "Hữu Phước", g: "M" },
-            { n: "Quang Khải", g: "M" }, { n: "Thanh Tùng", g: "M" }, { n: "Đình Trọng", g: "M" }, { n: "Khánh Nam", g: "M" }, { n: "Bảo Long", g: "M" },
-            { n: "Hồng Sơn", g: "M" }, { n: "Chí Công", g: "M" }, { n: "Mạnh Hùng", g: "M" }, { n: "Quang Vinh", g: "M" }, { n: "Thế Vinh", g: "M" },
-            { n: "Vĩnh Khang", g: "M" }, { n: "Trọng Tấn", g: "M" }, { n: "Sơn Tùng", g: "M" }, { n: "Huy Hoàng", g: "M" }, { n: "Đức Anh", g: "M" },
-            { n: "Việt Hoàng", g: "M" }, { n: "Nam Phong", g: "M" }, { n: "Phúc Hưng", g: "M" }, { n: "Trường An", g: "M" }, { n: "Minh Triết", g: "M" },
-            { n: "Nhật Minh", g: "M" }, { n: "Gia Huy", g: "M" }, { n: "Hải Nam", g: "M" }, { n: "Kiên Cường", g: "M" }, { n: "Thanh Bình", g: "M" },
-            { n: "Hữu Nghĩa", g: "M" }, { n: "Bình An", g: "M" }, { n: "Thái Sơn", g: "M" }, { n: "Văn Quân", g: "M" }, { n: "Đức Minh", g: "M" },
-            { n: "Hoàng Nam", g: "M" }, { n: "Tuấn Kiệt", g: "M" }, { n: "Công Lập", g: "M" }, { n: "Sỹ Luân", g: "M" }, { n: "Khắc Hưng", g: "M" },
-            { n: "Tấn Phát", g: "M" }, { n: "Hải Long", g: "M" }, { n: "Chí Kiên", g: "M" }, { n: "Hồng Quân", g: "M" }, { n: "Quốc Trung", g: "M" },
-
-			
-			{ n: "Eunice", g: "F" }, { n: "Thảo Trang", g: "F" }, { n: "Châu Anh", g: "F" }, { n: "Dyea", g: "F" }, { n: "Sab", g: "F" },
-            { n: "Thu Hương", g: "F" }, { n: "Lan Anh", g: "F" }, { n: "Thanh Trúc", g: "F" }, { n: "Hồng Đào", g: "F" }, { n: "Mai Phương", g: "F" },
-            { n: "Kim Ngân", g: "F" }, { n: "Mỹ Duyên", g: "F" }, { n: "Thanh Thảo", g: "F" }, { n: "Bảo Ngọc", g: "F" }, { n: "Khánh Linh", g: "F" },
-            { n: "Phương Thảo", g: "F" }, { n: "Diệu Linh", g: "F" }, { n: "Hà My", g: "F" }, { n: "Thuỳ Linh", g: "F" }, { n: "Quỳnh Nga", g: "F" },
-            { n: "Ngọc Trinh", g: "F" }, { n: "Tường Vy", g: "F" }, { n: "Hải Yến", g: "F" }, { n: "Minh Thư", g: "F" }, { n: "Yến Nhi", g: "F" },
-            { n: "Ngọc Hân", g: "F" }, { n: "Thu Trang", g: "F" }, { n: "Diễm My", g: "F" }, { n: "Mỹ Linh", g: "F" }, { n: "Thanh Vân", g: "F" },
-            { n: "Hồng Nhung", g: "F" }, { n: "Mai Hoa", g: "F" }, { n: "Kim Chi", g: "F" }, { n: "Thảo Vy", g: "F" }, { n: "Mộng Cầm", g: "F" },
-            { n: "Ánh Dương", g: "F" }, { n: "Bích Phương", g: "F" }, { n: "Gia Linh", g: "F" }, { n: "Khánh Hân", g: "F" }, { n: "Lệ Quyên", g: "F" },
-            { n: "Minh Châu", g: "F" }, { n: "Mỹ Tiên", g: "F" }, { n: "Ngọc Diệp", g: "F" }, { n: "Phương Anh", g: "F" }, { n: "Quỳnh Chi", g: "F" },
-            { n: "Thanh Hằng", g: "F" }, { n: "Thu Hà", g: "F" }, { n: "Trúc Quỳnh", g: "F" }, { n: "Tuyết Nhi", g: "F" }, { n: "Uyên Nhi", g: "F" },
-            { n: "Vân Anh", g: "F" }, { n: "Diễm Quỳnh", g: "F" }, { n: "Bảo Trâm", g: "F" }, { n: "Hoàng Oanh", g: "F" }, { n: "Kim Thoa", g: "F" }
-        ];
-        let currentCustomerName = "";
-
-        const recipes = [
-            { text: "Lấy {self} 1 Trà Chanh size M với 1 xiên Cá viên nha.", drink: "M-Trà Chanh", food: "Cá viên", price: 25000 },
-            { text: "Làm {owner} 1 Trà Tắc size L và 1 Tôm viên chiên giòn nhen.", drink: "L-Trà Tắc", food: "Tôm viên", price: 35000 },
-            { text: "Làm {self} 1 Bò viên chiên với Trà Chanh M lẹ lẹ nha.", drink: "M-Trà Chanh", food: "Bò viên", price: 30000 },
-            { text: "Cho {self} 1 Trà Chanh L và Cá viên nha {owner}.", drink: "L-Trà Chanh", food: "Cá viên", price: 27000 },
-            { text: "Hôm nay đói bụng quá, cho {self} ly Trà Tắc M với 1 xiên Bò viên nhé.", drink: "M-Trà Tắc", food: "Bò viên", price: 30000 },
-            { text: "Bán {self} combo 1 Trà Chanh S với 1 phần Cá nhỏ ăn vặt xem sao.", drink: "S-Trà Chanh", food: "Cá nhỏ", price: 17000 },
-            { text: "Cho {self} ly Trà Tắc L bự chà bá lửa với xiên Tôm viên nha {owner} ơi.", drink: "L-Trà Tắc", food: "Tôm viên", price: 38000 },
-            { text: "Ê {owner}, cho {self} 1 Trà Chanh M kèm xiên Cá viên chiên vàng giòn nha.", drink: "M-Trà Chanh", food: "Cá viên", price: 25000 },
-            { text: "Trời nóng quá, làm ơn cho {self} 1 Trà Tắc M và 1 phần Cá nhỏ nha.", drink: "M-Trà Tắc", food: "Cá nhỏ", price: 28000 },
-            { text: "Bán {self} 1 phần Cá nhỏ chiên nha, không uống nước.", drink: "", food: "Cá nhỏ", price: 15000 },
-            { text: "Đói quá, chiên lẹ giùm {self} 1 Tôm viên nha.", drink: "", food: "Tôm viên", price: 15000 },
-            { text: "Thèm đồ chiên xỉu, cho {self} đĩa Bò viên nóng hổi nha.", drink: "", food: "Bò viên", price: 15000 },
-            { text: "Nhá hàng {self} 1 xiên Cá nhỏ giòn rụm nha {owner}.", drink: "", food: "Cá nhỏ", price: 15000 },
-            { text: "Chỉ gọi đồ ăn thui, cho {self} 1 xiên Tôm viên béo ngậy nhé.", drink: "", food: "Tôm viên", price: 15000 },
-            { text: "Pha giúp ly Trà Tắc S uống cho mát mẻ nè.", drink: "S-Trà Tắc", food: "", price: 15000 },
-            { text: "Cho {self} ly Trà Chanh S giải khát nhanh {owner} ơi.", drink: "S-Trà Chanh", food: "", price: 12000 },
-            { text: "Làm {self} 1 ly Trà Tắc M chua ngọt vừa phải nha.", drink: "M-Trà Tắc", food: "", price: 18000 },
-            { text: "Hôm nay khát nước ghê, cho {self} ly Trà Chanh L uống cho đã ghiền.", drink: "L-Trà Chanh", food: "", price: 17000 },
-            { text: "Bán {self} ly Trà Tắc size L đá nhiều chút nha {owner}.", drink: "L-Trà Tắc", food: "", price: 20000 },
-            { text: "Chỉ thèm trà thôi, cho {self} 1 ly Trà Chanh M nguyên bản nhé.", drink: "M-Trà Chanh", food: "", price: 15000 },
-            { text: "Cô chủ nhỏ ơi, lấy {self} 1 Trà Chanh size M với 1 xiên Cá viên nha.", drink: "M-Trà Chanh", food: "Cá viên", price: 25000 },
-            { text: "Em đẹp gái làm {self} 1 Trà Tắc khổng lồ (Size L) và 1 Tôm viên chiên giòn nhen.", drink: "L-Trà Tắc", food: "Tôm viên", price: 35000 },
-            { text: "Bé ơi, bán {self} 1 phần Cá nhỏ chiên nha, uống nước nhà mang đi rồi.", drink: "", food: "Cá nhỏ", price: 15000 },
-            { text: "Chị chủ pha giúp ly Trà Tắc S uống cho mát mẻ nè.", drink: "S-Trà Tắc", food: "", price: 15000 },
-            { text: "Làm {self} 1 Bò viên chiên với Trà Chanh M lẹ lẹ nha cô chủ xinh xắn.", drink: "M-Trà Chanh", food: "Bò viên", price: 30000 },
-            { text: "Cho {self} 1 Trà Chanh L và Cá viên nha em gái.", drink: "L-Trà Chanh", food: "Cá viên", price: 27000 },
-            { text: "Cô chủ ơi đói quá, chiên lẹ giùm {self} 1 Tôm viên nha, không uống nước.", drink: "", food: "Tôm viên", price: 15000 }
-        ];
-
-        let patienceTimer, timeLeft, maxTime = 300;
-        let spawnTimeout;
-
-        const reviewDict = {
-            r5_prefix: [
-                "Tuyệt vời!", "Quá xá ngon!", "10 điểm không có nhưng.", "Ngon nhức nách!", "Xuất sắc!",
-                "Đỉnh của chóp luôn.", "Không có điểm gì để chê.", "Quá ưng cái bụng.", "Ngon hú hồn chim én.",
-                "Must try nha mọi người ơi.", "Chuẩn vị nhà làm, mê chữ ê kéo dài.", "Ngon quên lối về luôn á."
-            ],
-            r5_both: [
-                "Nước pha đậm đà, đồ chiên giòn rụm.", "Phục vụ lẹ làng, ăn uống đều dính cực kì.", "Trà thơm, xiên ngon tuyệt đỉnh.",
-                "Combo trà với đồ chiên ở đây đúng là chân ái cuộc đời.", "Trà thanh mát, xiên chiên nóng hổi giòn rụm hết sẩy.",
-                "Ăn một miếng là ghiền, làm ngụm trà là tỉnh cả người."
-            ],
-            r5_drink: [
-                "Nước pha đậm đà, đúng gu luôn.", "Trà thơm xỉu, mát lạnh lịm tim.", "Ly nước pha chế rất vừa miệng.",
-                "Trà thơm mùi chanh tắc tự nhiên, không bị gắt đường.", "Uống một ngụm là giải nhiệt cả mùa hè luôn.",
-                "Pha chế vừa vặn, đá vừa đủ, không bị nhạt thếch."
-            ],
-            r5_food: [
-                "Đồ chiên giòn rụm, ráo dầu.", "Mê nhất đồ ăn ở đây luôn á, cắn ngập răng.", "Xiên chiên xuất sắc, không chê vào đâu được.",
-                "Chiên khéo thế nhờ, không bị ngấm mỡ chút nào.", "Bên ngoài giòn rụm bên trong mềm thơm, chấm tương ớt là hết bài.",
-                "Đồ ăn lúc nào cũng nóngổi bốc khói, chấm điểm tuyệt đối."
-            ],
-            r4_prefix: [
-                "Đợi hơi mỏi cổ xíu.", "Khách đông hay sao mà hơi lâu nha.", "Đói rã ruột mới có ăn.",
-                "Quán đông khách quá nên phải chờ một tẹo.", "Chờ hơi lâu nhưng bù lại đáng đồng tiền bát gạo.",
-                "Tốc độ ra món cần cải thiện chút xíu nha."
-            ],
-            r4_both: [
-                "Nhưng bù lại ăn uống đều ngon, tha thứ.", "Được cái Trà thơm, xiên ngon nên vẫn cho 4 sao.",
-                "Trừ 1 sao vì đợi mòn mỏi, còn lại mọi thứ đều đỉnh.", "Đồ ngon cứu vớt thời gian chờ đợi."
-            ],
-            r4_drink: [
-                "Nước ngon nên bỏ qua chuyện chờ lâu nha.", "Trà đậm đà cứu vớt lại tốc độ của quán.",
-                "Pha lâu quá nhưng uống vào thấy ngon nên thui bỏ qua."
-            ],
-            r4_food: [
-                "May mà xiên chiên ngon vớt vát lại.", "Đồ chiên chất lượng gánh lại tốc độ.",
-                "Đợi mỏi mòn nhưng xiên chiên ngon nên giận có chút xíu à."
-            ],
-            r3_prefix: [
-                "Trời ơi chờ muốn rụng nụ luôn á.", "Chờ lâu phát bực luôn cô chủ ơi.", "Phục vụ rùa bò quá nè.",
-                "Gần đóp đói xỉu mà quán làm chậm ghê.", "Ngồi lướt hết mấy vòng tóc-tóc mới thấy đồ ăn."
-            ],
-            r3_both: [
-                "Đồ ăn tạm được, nhưng đói quá nên mất ngon.", "Lần sau tới mà chờ lâu vầy tui đi quán khác nha.",
-                "Nói chung là mọi thứ ở mức trung bình, cần cố gắng thêm."
-            ],
-            r3_drink: [
-                "Khát khô cổ mới có nước uống.", "Làm ly nước thôi mà lâu quá chừng.",
-                "Uống được nhưng đợi hơi lâu làm giảm độ ngon."
-            ],
-            r3_food: [
-                "Ăn cũng được mà đợi lâu quá bớt ngon.", "Lần sau chiên nhanh tay lên xíu nha.",
-                "Đồ chiên ngon mà bắt chờ lâu tụt cả mood."
-            ],
-            r1_burnt_prefix: [
-                "Trời đất ơi, làm ăn kì cục!", "Bán buôn kiểu gì vậy?", "Tức á nha, chờ cho cố rồi nhận cục than.",
-                "Cạn lời với cô chủ luôn á.", "Bán đồ kiểu này chắc khách chạy hết."
-            ],
-            r1_burnt_suffix: [
-                "Chiên khét lẹt đắng nghét vầy ai mà ăn nổi?", "Cái xiên đen thui tui nhìn tưởng cục than không á.", "Bắt đền cô chủ đó, chiên khét rẹt rồi.",
-                "Đắng ngắt nuốt không trôi, phí cả tiền.", "Đem ra một đĩa than hoa thế này thì chịu rồi."
-            ],
-            r1_raw_prefix: [
-                "Cứu tui, bụng tui yếu nha!", "Làm ăn ẩu quá cô chủ ơi.", "Eo ơi ghê quá.",
-                "Trời ơi là trời, nấu nướng kiểu gì thế này.", "Định hại tui đau bụng hả quán ơi."
-            ],
-            r1_raw_suffix: [
-                "Đồ chiên mà còn sống nhăn, cắn vào mềm xèo sợ đau bụng chết.", "Trong ruột còn đỏ hỏn, ăn sao được?",
-                "Bên ngoài chưa kịp giòn thì bên trong đã sống nhăn rồi.", "Chưa chín mà đã vớt ra giao khách, chán hẳn."
-            ],
-            r1_wrong_prefix: [
-                "Ủa alo cô chủ?", "Làm ăn lẩm cẩm ghê.", "Tui gọi một đằng làm một nẻo.",
-                "Nhìn nhầm đơn hay gì vậy ta?", "Giao sai món thế này thì huỷ bàn nhé."
-            ],
-            r1_wrong_suffix: [
-                "Sai bét món người ta gọi rồi. Thất vọng ghê!", "Tui đâu có gọi cái này? Làm sai mà cũng giao.",
-                "Gọi một kiểu trả một nẻo, không buồn nói luôn.", "Lần sau nhớ nghe kỹ đơn khách dặn nha."
-            ],
-            r1_leave_prefix: [
-                "Quán gì lề mề hết sức.", "Thôi dẹp dẹp, nghỉ.", "Chờ mòn mỏi chưa có đồ.",
-                "Đứng đợi muốn mọc rễ cây luôn.", "Bực mình quá đi về đây."
-            ],
-            r1_leave_suffix: [
-                "Quán làm ăn chậm chạp quá, tui đi chỗ khác!", "bye cô chủ tui đi mua chỗ khác.",
-                "Bán hàng mà bắt khách đợi mốc meo, đi về!", "Chờ hoả tiễn hay sao mà lâu thế, té lẹ."
-            ]
-        };
-
-        function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-        function getRandomReview(type, hasDrink, hasFood) {
-            let suffixList;
-            switch(type) {
-                case '5star':
-                    suffixList = (hasDrink && hasFood) ? reviewDict.r5_both : (hasDrink ? reviewDict.r5_drink : reviewDict.r5_food);
-                    return rand(reviewDict.r5_prefix) + " " + rand(suffixList);
-                case '4star':
-                    suffixList = (hasDrink && hasFood) ? reviewDict.r4_both : (hasDrink ? reviewDict.r4_drink : reviewDict.r4_food);
-                    return rand(reviewDict.r4_prefix) + " " + rand(suffixList);
-                case '3star':
-                    suffixList = (hasDrink && hasFood) ? reviewDict.r3_both : (hasDrink ? reviewDict.r3_drink : reviewDict.r3_food);
-                    return rand(reviewDict.r3_prefix) + " " + rand(suffixList);
-                case '1burnt': return rand(reviewDict.r1_burnt_prefix) + " " + rand(reviewDict.r1_burnt_suffix);
-                case '1raw': return rand(reviewDict.r1_raw_prefix) + " " + rand(reviewDict.r1_raw_suffix);
-                case '1wrong': return rand(reviewDict.r1_wrong_prefix) + " " + rand(reviewDict.r1_wrong_suffix);
-                case '1leave': return rand(reviewDict.r1_leave_prefix) + " " + rand(reviewDict.r1_leave_suffix);
-            }
-            return "Tuyệt vời!";
-        }
-
-        function selectDifficulty(element, diffVal) {
-            document.querySelectorAll('.diff-card').forEach(card => card.classList.remove('selected'));
-            element.classList.add('selected');
-            element.querySelector('input[type="radio"]').checked = true;
-            difficulty = diffVal;
-        }
-
-        function showCustomAlert(title, message, type = "success") {
-            let titleEl = document.getElementById('custom-alert-title');
-            let boxEl = document.getElementById('custom-alert-box');
-            let btnEl = document.getElementById('custom-alert-btn');
-            
-            titleEl.innerText = title;
-            document.getElementById('custom-alert-msg').innerText = message;
-            
-            let color = type === "success" ? "var(--success)" : "var(--danger)";
-            titleEl.style.color = color;
-            boxEl.style.borderColor = color;
-            btnEl.style.background = color;
-            
-            document.getElementById('custom-alert-screen').style.display = 'flex';
-        }
-
-        function closeCustomAlert() {
-            document.getElementById('custom-alert-screen').style.display = 'none';
-        }
-
-        function checkBankruptcy() {
-            if (money < 0) {
-                isDayEnded = true; 
-                isWaiting = false;
-                clearInterval(patienceTimer);
-                clearInterval(fryerInterval);
-                
-                localStorage.removeItem('tiemAnVat_saveData');
-                
-                document.getElementById('bankrupt-debt').innerText = Math.abs(money).toLocaleString('vi-VN') + "đ";
-                document.getElementById('bankrupt-day').innerText = currentDay;
-                
-                document.getElementById('day-end-screen').style.display = 'none';
-                document.getElementById('shop-modal').style.display = 'none';
-                document.getElementById('bankruptcy-screen').style.display = 'flex';
-                return true;
-            }
-            return false;
-        }
-
-        function startGame() {
-            let nameInput = document.getElementById('shop-name-input').value.trim();
-            if (!nameInput) nameInput = "Tiệm Ăn Vặt";
-            document.getElementById('awning-text').innerText = nameInput;
-
-            document.getElementById('start-screen').style.display = 'none';
-            document.getElementById('bubble').innerHTML = `Hãy vào <b>NHẬP HÀNG</b> sắm đồ. Game sẽ bắt đầu khi có nguyên liệu!`;
-
-			if (isSoundOn) bgm.play(); // Bắt đầu phát nhạc nền khi người dùng bấm BẮT ĐẦU
-			
-            saveGame();
-            updateUI();
-        }
-
-        function endDay() {
-            if (isWaiting) leftCustomersToday++; // Nếu hết giờ mà có khách đang chờ thì tính là khách bỏ đi
-			isDayEnded = true;
-            isWaiting = false; 
-            clearInterval(dayInterval);
-            clearInterval(patienceTimer);
-            clearTimeout(spawnTimeout);
-			document.getElementById('patience-container').style.display = 'none';
-            document.getElementById('customer-name').innerText = "";
-			document.getElementById('customer-avatar').style.display = 'none';
-            document.getElementById('bubble').innerHTML = "Quán đã đóng cửa nghỉ ngơi...";
-            
-			
-            money -= currentRent;
-
-			// --- ĐOẠN CODE THÊM MỚI: LƯU LỊCH SỬ NGÀY VÀO MẢNG ---
-            revenueHistory.push({
-			    day: currentDay,
-			    income: incomeToday,
-			    penalty: penaltyToday,
-			    rent: currentRent,
-			    endMoney: money, // <--- THÊM DẤU PHẨY Ở ĐÂY
-			    totalCust: totalCustomersToday, 
-			    leftCust: leftCustomersToday   
-			});
-            // ----------------------------------------------------
-			
-            if (checkBankruptcy()) return;
-
-            setTimeout(() => {
-                document.getElementById('summary-day').innerText = currentDay;
-                let servedCount = totalCustomersToday - leftCustomersToday;
-                document.getElementById('summary-customers').innerText = `${servedCount} khách (Bỏ đi: ${leftCustomersToday})`;
-                document.getElementById('summary-income').innerText = "+" + incomeToday.toLocaleString('vi-VN') + "đ";
-                document.getElementById('summary-penalty').innerText = "-" + penaltyToday.toLocaleString('vi-VN') + "đ";
-                document.getElementById('summary-rent').innerText = "-" + currentRent.toLocaleString('vi-VN') + "đ";
-                document.getElementById('summary-total').innerText = money.toLocaleString('vi-VN') + "đ";
-                document.getElementById('summary-stars').innerText = (totalReviews > 0) ? (totalStars / totalReviews).toFixed(1) : "0";
-                
-                document.getElementById('day-end-screen').style.display = 'flex';
-            }, 1000);
-        }
-
-        function startNextDay() {
-            currentDay++;
-            totalCustomersToday = 0;
-            leftCustomersToday = 0;
-            incomeToday = 0;
-            penaltyToday = 0; 
-            dayTime = 200; // Reset lại 200 giây
-            isDayEnded = false;
-            
-            if (difficulty === "hard") currentRent = Math.floor(currentRent * 1.10); 
-            else if (difficulty === "easy") currentRent = Math.floor(currentRent * 1.05); 
-            else currentRent += 1000;
-
-            document.getElementById('day-badge').innerText = "Ngày " + currentDay;
-            document.getElementById('day-end-screen').style.display = 'none';
-            document.getElementById('bubble').innerHTML = "Đang dọn bàn đón khách đầu tiên của Ngày mới...";
-            
-            updateUI();
-            saveGame();
-            startDayTimer(); // Chạy lại đồng hồ ngày
-            scheduleNextCustomer(2000);
-        }
-
-        function updateUI() {
-            document.getElementById('money').innerText = money.toLocaleString('vi-VN') + "đ";
-            document.getElementById('shop-money').innerText = money.toLocaleString('vi-VN') + "đ";
-            
-			// --- THÊM 2 DÒNG NÀY ĐỂ CẬP NHẬT ĐÁNH GIÁ KHI VÀO LẠI GAME ---
-            let displayStars = (totalReviews > 0) ? (totalStars / totalReviews).toFixed(1) : "5.0";
-            document.getElementById('star-rating').innerText = displayStars;
-            document.getElementById('review-count').innerText = totalReviews;
-            // -------------------------------------------------------------
-			
-            for (let key in inv) {
-                let badge = document.getElementById(itemsInfo[key].qtyId);
-                badge.innerText = inv[key];
-                badge.style.background = (inv[key] === 0) ? "#555" : "var(--danger)";
-            }
-            
-            let drinkText = "..."; let drinkSellPrice = 0;
-            if (prep.cup) { drinkText = "Ly " + prep.cup; drinkSellPrice += itemsInfo["cup" + prep.cup].sell; }
-            if (prep.cup && prep.tea) { drinkText = "Ly " + prep.cup + " " + prep.tea; drinkSellPrice += itemsInfo[prep.tea === "Trà Chanh" ? "traChanh" : "traTac"].sell; }
-            document.getElementById('current-drink').innerText = drinkText;
-            document.getElementById('drink-cost').innerText = drinkSellPrice > 0 ? `(Giá Bán: ${drinkSellPrice.toLocaleString('vi-VN')}đ)` : "";
-            
-            let foodEl = document.getElementById('current-food'); let foodCostEl = document.getElementById('food-cost'); let foodSellPrice = 0;
-            if (!prep.food) { 
-                foodEl.innerText = "..."; foodEl.style.color = "#333"; foodCostEl.innerText = "";
-            } else {
-                let statusArr = ["", "Sống", "Chín vàng", "Cháy khét"]; let colors = ["", "blue", "#dcb38b", "red"];
-                foodEl.innerText = `${prep.food} (${statusArr[prep.foodState]})`;
-                foodEl.style.color = colors[prep.foodState];
-                let key = Object.keys(itemsInfo).find(k => itemsInfo[k].name.includes(prep.food));
-                if (key) foodSellPrice = itemsInfo[key].sell;
-                foodCostEl.innerText = `(Giá Bán: ${foodSellPrice.toLocaleString('vi-VN')}đ)`;
-            }
-        }
-
-        function spawnFloatingMoney(amount, isNegative = false) {
-            let container = document.getElementById('header');
-            let floater = document.createElement('div');
-            floater.className = 'float-text';
-            floater.innerText = (isNegative ? "-" : "+") + Math.abs(amount).toLocaleString('vi-VN') + "đ";
-            floater.style.color = isNegative ? 'var(--danger)' : 'var(--success)';
-            container.appendChild(floater);
-            setTimeout(() => floater.remove(), 1500);
-        }
-
-        function showNotice(msg) {
-            let b = document.getElementById('bubble');
-            b.innerHTML = `<span style='color:blue'>${msg}</span>`;
-            setTimeout(() => { 
-                if (isWaiting) { b.innerHTML = `"${currentOrder.text}"`; } 
-                else if (isDayEnded) { b.innerHTML = "Quán đang đóng cửa..."; }
-                else if (!hasStartedSelling) { b.innerHTML = `Hãy vào <b>NHẬP HÀNG</b>. Trò chơi bắt đầu khi có đồ!`; } 
-                else { b.innerHTML = "Đang dọn bàn đón khách mới..."; }
-            }, 1500);
-        }
-
-        function checkEmpty(key, name) { if (inv[key] <= 0) { showNotice(`Hết ${name}! Vào Nhập Hàng để mua thêm.`); return true; } return false; }
-
-        function openShop() {
-            if(isDayEnded) return; 
-            isShopOpen = true; 
-            for (let key in itemsInfo) { cart[key] = 0; }
-            renderShopItems();
-            document.getElementById('shop-modal').style.display = 'flex';
-        }
-
-        function renderShopItems() {
-            let html = "";
-            let totalCartCost = 0;
-
-            for (let key in itemsInfo) {
-                let itemCost = itemsInfo[key].cost;
-                let cartQty = cart[key] || 0;
-                totalCartCost += cartQty * itemCost;
-
-                html += `<div class="shop-item">
-                    <div style="flex:1;">
-                        <b>${itemsInfo[key].name}</b><br>
-                        <small style="color:gray">Kho: <b style="color:black">${inv[key]}</b> | Giá: ${itemCost.toLocaleString('vi-VN')}đ</small>
-                    </div>
-                    <div style="display:flex; gap:10px; align-items:center;">
-                        <button class="shop-btn" style="background:var(--danger); width:32px; height:32px; font-size:1.3em;" onclick="changeCartItem('${key}', -1)">-</button>
-                        <span style="width:20px; text-align:center; font-weight:bold; font-size:1.1em;">${cartQty}</span>
-                        <button class="shop-btn" style="background:var(--success); width:32px; height:32px; font-size:1.2em;" onclick="changeCartItem('${key}', 1)">+</button>
-                    </div>
-                </div>`;
-            }
-
-            document.getElementById('shop-items-container').innerHTML = html;
-            document.getElementById('cart-total').innerText = totalCartCost.toLocaleString('vi-VN') + "đ";
-            
-            let btnCheckout = document.getElementById('btn-checkout');
-            if (totalCartCost === 0) {
-                btnCheckout.style.background = 'gray'; btnCheckout.innerText = "CHƯA CHỌN MÓN"; btnCheckout.disabled = true;
-            } else if (totalCartCost > money) {
-                btnCheckout.style.background = 'var(--danger)'; btnCheckout.innerText = "❌ KHÔNG ĐỦ TIỀN"; btnCheckout.disabled = true;
-            } else {
-                btnCheckout.style.background = 'var(--success)'; btnCheckout.innerText = "✅ CHỐT ĐƠN"; btnCheckout.disabled = false;
-            }
-        }
-
-        function changeCartItem(key, amount) {
-            if (!cart[key]) cart[key] = 0;
-            cart[key] += amount;
-            if (cart[key] < 0) cart[key] = 0; 
-            renderShopItems(); 
-        }
-
-        function checkoutCart() {
-            let totalCost = 0;
-            for (let key in cart) totalCost += cart[key] * itemsInfo[key].cost;
-            if (totalCost === 0) return;
-
-            if (money >= totalCost) {
-                money -= totalCost; 
-                for (let key in cart) { inv[key] += cart[key]; cart[key] = 0; }
-                
-                document.getElementById('shop-money').innerText = money.toLocaleString('vi-VN') + "đ";
-                updateUI(); renderShopItems(); 
-                playSFX(sfxMoney); // <--- THÊM TIẾNG "CHA-CHING" KHI MUA HÀNG XONG
-				
-                saveGame();
-                showCustomAlert("🎉 THÀNH CÔNG", `Nhập hàng hoàn tất!\nBạn vừa thanh toán: ${totalCost.toLocaleString('vi-VN')}đ`, "success");
-            }
-        }
-
-        function closeShop() { 
-            isShopOpen = false; document.getElementById('shop-modal').style.display = 'none'; updateUI(); 
-            if (!hasStartedSelling && !isDayEnded) {
-                let totalItems = Object.values(inv).reduce((sum, qty) => sum + qty, 0);
-                if (totalItems > 0) {
-                    hasStartedSelling = true;
-					startDayTimer();
-                    document.getElementById('bubble').innerHTML = "Đang dọn bàn đón khách đầu tiên...";
-                    scheduleNextCustomer(2000); 
-                } else {
-                    document.getElementById('bubble').innerHTML = "Bạn chưa mua gì cả! Hãy Nhập Hàng để bắt đầu.";
-                }
-            }
-        }
-
-        function openMenu() { if(isDayEnded) return; isShopOpen = true; let html = ""; for (let key in itemsInfo) { let item = itemsInfo[key]; html += `<div style="display:flex; justify-content:space-between; border-bottom:1px dashed #ccc; padding:12px 0; font-size:0.9em;"><b>${item.name}</b><span>Vốn: <span style="color:var(--danger)">${item.cost/1000}k</span> | Bán: <span style="color:var(--success)">${item.sell/1000}k</span></span></div>`; } document.getElementById('menu-items').innerHTML = html; document.getElementById('menu-modal').style.display = 'flex'; }
-        function closeMenu() { isShopOpen = false; document.getElementById('menu-modal').style.display = 'none'; }
-        function openHistory() { 
-            if(isDayEnded) return; 
-            isShopOpen = true; 
-            let html = ""; 
-            if (reviewHistory.length === 0) { 
-                html = "<p style='text-align:center; color:gray;'>Chưa có đánh giá nào!</p>"; 
-            } else { 
-                reviewHistory.forEach(r => { 
-                    // Kiểm tra xem có dữ liệu đơn hàng không (để không bị lỗi với các đánh giá cũ)
-                    let orderInfo = "";
-                    if (r.orderDetail) {
-                        orderInfo = `<div style="font-size:0.85em; color:var(--danger); margin: 3px 0; font-weight:bold;">🛒 ${r.orderDetail} | 💰 ${r.orderPrice}</div>`;
-                    }
-                    
-                    html += `<div style="border-bottom:1px solid #eee; padding:10px 0; font-size:0.9em;">
-                                <b>${r.name}</b> <span style="font-size:0.8em; color:gray;">(${r.time})</span><br>
-                                ${orderInfo}
-                                <span>${"⭐".repeat(r.stars)}</span><br>
-                                <i style="color:#555;">"${r.text}"</i>
-                             </div>`; 
-                }); 
-            } 
-            document.getElementById('history-list').innerHTML = html; 
-            document.getElementById('history-modal').style.display = 'flex'; 
-        }
-		function closeHistory() { isShopOpen = false; document.getElementById('history-modal').style.display = 'none'; }
-		function openReport() { 
-            if(isDayEnded) return; 
-            document.getElementById('menu-modal').style.display = 'none'; 
-            isShopOpen = true; 
-            
-            let html = ""; 
-            if (revenueHistory.length === 0) { 
-                html = "<p style='text-align:center; color:gray; margin-top:20px;'>Chưa có dữ liệu của ngày nào!</p>"; 
-            } else { 
-                [...revenueHistory].reverse().forEach(r => { 
-                    let netProfit = r.income - r.penalty - r.rent;
-                    let profitColor = netProfit >= 0 ? "var(--success)" : "var(--danger)";
-                    let plusSign = netProfit > 0 ? "+" : "";
-                    let served = r.totalCust - r.leftCust;
-                    
-                    html += `
-                    <div style="border-bottom:2px solid #eee; padding:12px 0; font-size:0.95em;">
-                        <b style="color:var(--danger); font-size:1.1em;">Ngày ${r.day}</b><br>
-                        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Khách phục vụ:</span> <b>${served} / ${r.totalCust} (Bỏ đi: ${r.leftCust})</b></div>
-                        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Doanh thu:</span> <b style="color:var(--success)">+${r.income.toLocaleString('vi-VN')}đ</b></div>
-                        <div style="display:flex; justify-content:space-between; margin-top:2px;"><span>Tiền phạt:</span> <b style="color:var(--danger)">-${r.penalty.toLocaleString('vi-VN')}đ</b></div>
-                        <div style="display:flex; justify-content:space-between; margin-top:2px;"><span>Mặt bằng:</span> <b style="color:var(--danger)">-${r.rent.toLocaleString('vi-VN')}đ</b></div>
-                        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed #ccc;">
-                            <b>LỢI NHUẬN:</b> <b style="color:${profitColor}; font-size:1.1em;">${plusSign}${netProfit.toLocaleString('vi-VN')}đ</b>
-                        </div>
-                    </div>`; 
-                }); 
-            } 
-            document.getElementById('report-list').innerHTML = html; 
-            document.getElementById('report-modal').style.display = 'flex'; 
-        }
-
-        function closeReport() { 
-            isShopOpen = false; 
-            document.getElementById('report-modal').style.display = 'none'; 
-        }
-				
-        function addCup(size) { if(isDayEnded) return; if (prep.cup || prep.tea) { showNotice("Khay nước đang có đồ, thu hồi trước!"); return; } if (checkEmpty("cup" + size, "Ly " + size)) return; inv["cup" + size]--; prep.cup = size; updateUI(); playSFX(sfxPour);}
-        function addTea(tea) { if(isDayEnded) return; if (!prep.cup) { showNotice("Phải lấy ly trước!"); return; } if (prep.tea) { showNotice("Ly đã có nước!"); return; } let key = tea === "Trà Chanh" ? "traChanh" : "traTac"; if (checkEmpty(key, tea)) return; inv[key]--; prep.tea = tea; updateUI(); playSFX(sfxPour);}
-        function putInFryer(item, emoji) {
-            if(isDayEnded) return;
-            if (fryerState !== 0) { showNotice("Bếp đang bận!"); return; }
-            let key = Object.keys(itemsInfo).find(k => itemsInfo[k].name.includes(item));
-            if (checkEmpty(key, item)) return;
-            inv[key]--; updateUI();
-            fryerItem = item; fryerEmoji = emoji; fryerTimer = 0; fryerState = 1;
-            document.getElementById('oil-bubbles').style.opacity = 1;
-            let visual = document.getElementById('fryer-item-visual');
-            visual.style.display = 'block'; visual.innerText = emoji; visual.className = 'food-raw';
-            document.getElementById('fryer-status').innerText = "Đang chiên...";
-			
-			if (isSoundOn) sfxFry.play(); // <--- BẬT TIẾNG XÈO XÈO LÚC THẢ VÀO
-            
-            fryerInterval = setInterval(() => {
-                if (isShopOpen || isDayEnded || isTabPaused) return;
-                
-                fryerTimer++;
-                // FIX LỖI 1: Giới hạn thanh thời gian tối đa là 100% bằng Math.min
-                // Thay đổi số 70 thành 60 ở dòng này
-				let prog = Math.min((fryerTimer / 60) * 100, 100);
-                document.getElementById('fryer-bar').style.width = prog + '%';
-                
-                if (fryerTimer >= 35 && fryerTimer < 60 && fryerState === 1) {
-                    fryerState = 2;
-                    visual.className = 'food-cooked';
-                    document.getElementById('fryer-status').innerText = "CHÍN RỒI! Vớt ngay!";
-                    document.getElementById('fryer-bar').style.background = "gold";
-                } else if (fryerTimer >= 60 && fryerState === 2) {
-                    fryerState = 3;
-                    visual.className = 'food-burned';
-                    document.getElementById('fryer-status').innerText = "CHÁY KHÉT!";
-                    document.getElementById('fryer-bar').style.background = "red";
-                    // FIX LỖI 1: Ngắt luôn Interval để timer không chạy ngầm nữa
-                    clearInterval(fryerInterval);
-					
-					sfxFry.pause(); // <--- TẮT TIẾNG XÈO XÈO KHI KHÉT
-            		playSFX(sfxFail); // <--- BẬT TIẾNG LỖI (TÍT TÍT)
-                }
-            }, 100);
-        }
-		function takeOutFryer() { if(isDayEnded) return; if (fryerState === 0) return; if (prep.food) { showNotice("Khay đồ chiên đã đầy!"); return; } sfxFry.pause(); clearInterval(fryerInterval); prep.food = fryerItem; prep.foodState = fryerState; fryerState = 0; fryerItem = null; document.getElementById('oil-bubbles').style.opacity = 0; document.getElementById('fryer-item-visual').style.display = 'none'; document.getElementById('fryer-status').innerText = "Bếp trống"; document.getElementById('fryer-bar').style.width = '0%'; document.getElementById('fryer-bar').style.background = "var(--success)"; updateUI(); }
-        function clearDrinkTray() { if(isDayEnded) return; if(!prep.cup && !prep.tea) return; if (prep.cup) inv["cup" + prep.cup]++; if (prep.tea) inv[prep.tea === "Trà Chanh" ? "traChanh" : "traTac"]++; prep.cup = ""; prep.tea = ""; showNotice("Đã cất nước về kho!"); updateUI(); }
-        function clearFoodTray() { if(isDayEnded) return; if(!prep.food) return; if (prep.foodState === 1) { let key = Object.keys(itemsInfo).find(k => itemsInfo[k].name.includes(prep.food)); inv[key]++; showNotice("Đã cất đồ sống về kho!"); } else { showNotice("Đồ ăn đã đổ bỏ (Mất vốn)."); } prep.food = ""; prep.foodState = 0; updateUI(); }
-        
-        function scheduleNextCustomer(delay) {
-            if(isDayEnded) return;
-            // FIX LỖI 2: Dọn sạch Timeout cũ trước khi đặt cái mới (chống đẻ nhánh vòng lặp)
-            clearTimeout(spawnTimeout); 
-            
-            spawnTimeout = setTimeout(() => {
-                // Nếu đang mở shop HOẶC đang out tab, thì đợi thêm 1s rồi kiểm tra lại
-		        if (isShopOpen || isTabPaused) { 
-		            scheduleNextCustomer(1000); 
-		        } else { 
-		            spawnCustomer(); 
-		        }
-            }, delay);
-        }
-
-        function spawnCustomer() {
-            if(isDayEnded) return;
-			// FIX LỖI 2: Xóa triệt để timer của khách cũ tránh tình trạng đếm lùi siêu tốc
-            clearInterval(patienceTimer);
-            let r = recipes[Math.floor(Math.random() * recipes.length)];
-            
-            let customerObj = namesData[Math.floor(Math.random() * namesData.length)];
-            currentCustomerName = customerObj.n;
-            
-            let pronounSelf = customerObj.g === "M" ? "anh" : "chị";
-            let pronounOwner = "em";
-            
-            let finalDialogText = r.text.replace(/{self}/g, pronounSelf).replace(/{owner}/g, pronounOwner);
-
-            currentOrder = { drink: r.drink, food: r.food, price: r.price, text: finalDialogText };
-            
-            let difficultChance = (difficulty === "hard") ? 0.10 : (difficulty === "easy" ? 0.05 : 0);
-            let isDifficult = Math.random() < difficultChance;
-            
-            if (isDifficult) {
-                document.getElementById('customer-name').innerHTML = `👤 Khách: ${currentCustomerName} <span style="color:var(--danger);font-size:0.85em">(Khó tính 😡)</span>`;
-                timeLeft = 150; maxTime = 150;
-            } else {
-                document.getElementById('customer-name').innerText = "👤 Khách: " + currentCustomerName;
-                timeLeft = 300; maxTime = 300;
-            }
-            
-            document.getElementById('bubble').innerHTML = `"${finalDialogText}"`;
-            isWaiting = true; 
-            document.getElementById('patience-container').style.display = 'block';
-			
-			// --- TẠO HOẠT ẢNH KHÁCH ĐI VÀO ---
-            let isMale = customerObj.g === "M";
-            let baseFaces = isMale ? ["👦", "👨", "👱‍♂️", "👨‍🦱", "👲", "👨‍🎓"] : ["👧", "👩", "👱‍♀️", "👩‍🦰", "👵", "👩‍🎓"];
-            currentCustomerFace = rand(baseFaces); // Random ngẫu nhiên 1 khuôn mặt
-
-            let avatarEl = document.getElementById('customer-avatar');
-            avatarEl.innerText = currentCustomerFace;
-            avatarEl.style.display = 'block';
-            
-            // Xóa class cũ, buộc trình duyệt vẽ lại (reflow), rồi thêm class đi vào
-            avatarEl.className = "";
-            void avatarEl.offsetWidth; 
-            avatarEl.classList.add("walk-in");
-			
-			totalCustomersToday++; // <--- CHUYỂN DÒNG NÀY VÀO BÊN TRONG HÀM
-			
-            patienceTimer = setInterval(() => {
-                if (isShopOpen || isDayEnded || isTabPaused) return;
-                timeLeft--; let pct = (timeLeft / maxTime) * 100;
-                let bar = document.getElementById('patience-bar'); bar.style.width = pct + '%';
-                if (pct < 30) bar.style.background = "var(--danger)"; else if (pct < 60) bar.style.background = "#ffc107"; else bar.style.background = "var(--success)";
-                if (timeLeft <= 0) { clearInterval(patienceTimer); handleCustomerLeave(); }
-            }, 100);
-        }
-
-		
-        function applyPenalty(orderPrice) {
-            let penalty = 0;
-            if (difficulty === "hard") penalty = orderPrice; 
-            else if (difficulty === "easy") penalty = Math.floor(orderPrice * 0.5); 
-            
-            if (penalty > 0) {
-                money -= penalty;
-                penaltyToday += penalty;
-                spawnFloatingMoney(penalty, true);
-                updateUI();
-            }
-            return penalty;
-        }
-
-        function handleCustomerLeave() {
-            isWaiting = false;
-            let penalty = applyPenalty(currentOrder.price);
-            let penaltyText = penalty > 0 ? ` (Phạt: -${penalty.toLocaleString('vi-VN')}đ)` : "";
-
-            leftCustomersToday++; 
-            playSFX(sfxFail); 
-
-            // Khách đổi mặt tức giận và bỏ đi quay đầu lại
-            let avatarEl = document.getElementById('customer-avatar');
-            avatarEl.innerText = "🤬"; 
-            avatarEl.className = "";
-            void avatarEl.offsetWidth;
-            avatarEl.classList.add("walk-out-angry");
-
-            document.getElementById('patience-container').style.display = 'none';
-
-            showReview(1, getRandomReview('1leave') + penaltyText);
-        }
-		
-
-        function serveCustomer() {
-            if(isDayEnded) return;
-            if (!isWaiting) { showNotice("Đang không có khách chờ!"); return; }
-            clearInterval(patienceTimer);
-            document.getElementById('patience-container').style.display = 'none';
-
-            let stars = 0, reviewText = "", tip = 0;
-            let myDrink = prep.cup ? (prep.cup + (prep.tea ? "-" + prep.tea : "")) : "";
-            let isDrinkCorrect = (myDrink === currentOrder.drink);
-            let isFoodCorrect = (prep.food === currentOrder.food);
-
-            let hasDrink = currentOrder.drink !== "";
-            let hasFood = currentOrder.food !== "";
-
-            if (isDrinkCorrect && isFoodCorrect) {
-                if (prep.food === "") { stars = 5; reviewText = getRandomReview('5star', hasDrink, hasFood); } 
-                else {
-                    if (prep.foodState === 2) { stars = 5; reviewText = getRandomReview('5star', hasDrink, hasFood); } 
-                    else if (prep.foodState === 3) { stars = 1; reviewText = getRandomReview('1burnt', hasDrink, hasFood); } 
-                    else { stars = 1; reviewText = getRandomReview('1raw', hasDrink, hasFood); }
-                }
-            } else { stars = 1; reviewText = getRandomReview('1wrong', hasDrink, hasFood); }
-
-            let timeSpent = maxTime - timeLeft; 
-            if (stars === 5) {
-                if (timeSpent > maxTime * 0.7) { stars = 3; reviewText = getRandomReview('3star', hasDrink, hasFood); } 
-                else if (timeSpent > maxTime * 0.5) { stars = 4; reviewText = getRandomReview('4star', hasDrink, hasFood); }
-
-                if (stars >= 4 && Math.random() < 0.70) {
-                    tip = Math.floor(Math.random() * 5 + 1) * 1000; 
-                    reviewText += (stars === 5) ? ` Thưởng ${tip/1000}k nè.` : ` Bo ${tip/1000}k nha.`;
-                }
-                let totalEarned = currentOrder.price + tip;
-                money += totalEarned;
-                incomeToday += totalEarned; 
-                spawnFloatingMoney(totalEarned, false);
-				playSFX(sfxMoney); // <--- THÊM DÒNG NÀY KHI NHẬN ĐƯỢC TIỀN
-            } else if (stars === 1) {
-                let penalty = applyPenalty(currentOrder.price);
-                if (penalty > 0) reviewText += ` (Phạt: -${penalty.toLocaleString('vi-VN')}đ)`;
-				playSFX(sfxFail); // <--- THÊM DÒNG NÀY KHI BỊ 1 SAO
-            }
-            
-            prep = { cup: "", tea: "", food: "", foodState: 0 }; updateUI();
-            
-            if (checkBankruptcy()) return;
-
-            showReview(stars, reviewText);
-        }
-
-        function showReview(stars, text) {
-            isWaiting = false;
-            
-			// --- XỬ LÝ BIỂU CẢM & ĐI RA ---
-            let avatarEl = document.getElementById('customer-avatar');
-            avatarEl.className = "";
-            void avatarEl.offsetWidth;
-
-            if (stars === 5) {
-                avatarEl.innerText = "😍"; // Rất hài lòng
-                avatarEl.classList.add("walk-out-happy");
-            } else if (stars === 4) {
-                avatarEl.innerText = "😋"; // Vui vẻ
-                avatarEl.classList.add("walk-out-happy");
-            } else if (stars === 3) {
-                avatarEl.innerText = "😐"; // Bình thường
-                avatarEl.classList.add("walk-out-happy");
-            } else { 
-                // 1 Sao: Nếu đồ khét/sống thì nôn mửa, nếu sai món thì tức giận
-                avatarEl.innerText = (text.includes("sống") || text.includes("khét")) ? "🤢" : "😡"; 
-                avatarEl.classList.add("walk-out-angry");
-            }
-			
-			// --- THÊM: Lấy thông tin đơn hàng hiện tại ---
-            let orderParts = [];
-            if (currentOrder.drink) orderParts.push(currentOrder.drink.replace("-", " ")); // VD: M Trà Chanh
-            if (currentOrder.food) orderParts.push(currentOrder.food);
-            let orderDetailText = orderParts.join(" + ");
-            let orderPriceText = currentOrder.price ? currentOrder.price.toLocaleString('vi-VN') + "đ" : "0đ";
-			
-            // 1. Cập nhật dữ liệu đánh giá
-			reviewHistory.unshift({ 
-				name: currentCustomerName, 
-				stars: stars, 
-				text: text, 
-				time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-				orderDetail: orderDetailText,  // <-- THÊM DÒNG NÀY
-				orderPrice: orderPriceText     // <-- THÊM DÒNG NÀY
-			});
-			totalStars += stars; totalReviews++;
-            document.getElementById('star-rating').innerText = (totalStars / totalReviews).toFixed(1);
-            document.getElementById('review-count').innerText = totalReviews;
-
-            // 2. LƯU GAME NGAY SAU KHI ĐÃ CẬP NHẬT ĐÁNH GIÁ (Fix lỗi mất đánh giá cuối)
-            saveGame();
-
-            // 3. Hiển thị UI
-            let reviewBox = document.getElementById('review-box');
-            reviewBox.innerHTML = `<div>${"⭐".repeat(stars)}</div><span style="font-size:0.95em;">${text}</span>`;
-            reviewBox.style.display = 'block'; document.getElementById('bubble').style.opacity = 0;
-			
-            setTimeout(() => {
-                if (isDayEnded) return;
-                reviewBox.style.display = 'none'; 
-                document.getElementById('bubble').style.opacity = 1;
-                document.getElementById('customer-name').innerText = "";
-				
-				document.getElementById('customer-avatar').style.display = 'none';
-                
-                // Trò chơi giờ tính bằng thời gian nên cứ gọi khách liên tục cho đến khi hết 200s
-                document.getElementById('bubble').innerHTML = "Đang dọn bàn đón khách mới...";
-                scheduleNextCustomer(1500); 
-            }, 3000);
-        }
-    
-        // --- HỆ THỐNG LƯU / TẢI DỮ LIỆU (LOCALSTORAGE) ---
-        function saveGame() {
-            let gameData = {
-                money: money,
-                totalStars: totalStars,
-                totalReviews: totalReviews,
-                reviewHistory: reviewHistory,
-				revenueHistory: revenueHistory, // <--- THÊM DÒNG NÀY
-                currentDay: currentDay,
-                difficulty: difficulty,
-                currentRent: currentRent,
-                inv: inv,
-				dayTime: dayTime, // <--- THÊM DÒNG NÀY ĐỂ LƯU THỜI GIAN
-                shopName: document.getElementById('awning-text').innerText
-            };
-            localStorage.setItem('tiemAnVat_saveData', JSON.stringify(gameData));
-        }
-
-        function loadGame() {
-            let saved = localStorage.getItem('tiemAnVat_saveData');
-            if (saved) {
-                let data = JSON.parse(saved);
-                money = data.money;
-                totalStars = data.totalStars;
-                totalReviews = data.totalReviews;
-                reviewHistory = data.reviewHistory || [];
-				revenueHistory = data.revenueHistory || []; // <--- THÊM DÒNG NÀY
-                currentDay = data.currentDay;
-                difficulty = data.difficulty || "peaceful";
-                currentRent = data.currentRent || 20000;
-                inv = data.inv || inv;
-                
-				// <--- THÊM ĐOẠN NÀY ĐỂ TẢI LẠI THỜI GIAN
-                if (data.dayTime !== undefined) {
-                    dayTime = data.dayTime;
-                }
-				
-                if (data.shopName) {
-                    document.getElementById('awning-text').innerText = data.shopName;
-                }
-                return true;
-            }
-            return false;
-        }
-
-        function resetSaveData() {
-            // Mở modal xác nhận thay vì dùng confirm() của trình duyệt
-            document.getElementById('confirm-reset-screen').style.display = 'flex';
-        }
-
-        function closeConfirmReset() {
-            document.getElementById('confirm-reset-screen').style.display = 'none';
-        }
-
-        function executeReset() {
-            localStorage.removeItem('tiemAnVat_saveData');
-            location.reload();
-        }
-        
-		// --- HỆ THỐNG THÚ CƯNG ---
-        let catEl;
-        let catInterval;
-        let isCatSleeping = false;
-		let isCatWithOwner = false; // Thêm cờ để biết mèo có đang bị giữ cạnh chủ không
-
-        function initCat() {
-            catEl = document.getElementById('pet-cat');
-            // Cứ 3 giây mèo sẽ đổi vị trí 1 lần
-            catInterval = setInterval(() => {
-                if (!isTabPaused && !isShopOpen && !isCatSleeping && !isDayEnded) {
-                    if (isCatWithOwner) {
-                        moveCatNearOwner(); // Đi qua đi lại chỗ cô chủ
-                    } else {
-                        moveCatRandomly();  // Đi dạo tự do khắp tiệm
-                    }
-                }
-            }, 3000);
-        }
-
-        function moveCatRandomly() {
-            let container = document.getElementById('game-container');
-            // Tính toán để mèo không chạy ra khỏi màn hình hoặc đè lên quầy pha chế
-            let maxX = container.offsetWidth - 50; 
-            let maxY = container.offsetHeight - 250; 
-            let minY = 120; // Tránh khu vực mái che (awning)
-
-            let randomX = Math.floor(Math.random() * maxX);
-            let randomY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
-
-            let currentLeft = parseFloat(catEl.style.left) || 0;
-            // Xoay hướng mặt của mèo (nếu đi sang phải thì lật ảnh lại)
-            let scaleX = randomX > currentLeft ? -1 : 1; 
-
-            catEl.style.left = randomX + 'px';
-            catEl.style.top = randomY + 'px';
-            catEl.style.transform = `scaleX(${scaleX})`;
-        }
-		
-		// HÀM MỚI: Chỉ cho mèo đi dạo trong khoảng sân từ khách hàng đến cô chủ
-        function moveCatNearOwner() {
-            let ownerEl = document.querySelector('.staff-char');
-            let container = document.getElementById('game-container');
-            let ownerRect = ownerEl.getBoundingClientRect();
-            let containerRect = container.getBoundingClientRect();
-            
-            // Y giữ nguyên ở ngang tầm chân cô chủ
-            let targetY = ownerRect.top - containerRect.top + 60; 
-            
-            // X dao động từ chân cô chủ (-50px) lùi về giữa nhà/gần khách (-200px)
-            let minX = ownerRect.left - containerRect.left - 200;
-            let maxX = ownerRect.left - containerRect.left - 50;
-            
-            let randomX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
-            
-            let currentLeft = parseFloat(catEl.style.left) || 0;
-            let scaleX = randomX > currentLeft ? -1 : 1; 
-
-            catEl.style.left = randomX + 'px';
-            catEl.style.top = targetY + 'px';
-            catEl.style.transform = `scaleX(${scaleX})`;
-        }
-		
-        function interactWithCat() {
-            if (isDayEnded || isShopOpen || isCatSleeping) return;
-
-            isCatSleeping = true;
-            
-            // Phát tiếng mèo kêu cùng tiếng lượm tiền
-            playSFX(sfxMeow);
-            playSFX(sfxMoney); 
-
-            // Tạo trái tim bay lên
-            let heart = document.createElement('div');
-            heart.className = 'cat-heart';
-            heart.innerText = '💖';
-            heart.style.left = (parseFloat(catEl.style.left) + 10) + 'px';
-            heart.style.top = (parseFloat(catEl.style.top) - 20) + 'px';
-            document.getElementById('game-container').appendChild(heart);
-
-            // Mèo tặng tiền
-            let catTip = 500;
-            money += catTip;
-            incomeToday += catTip;
-            spawnFloatingMoney(catTip, false);
-            updateUI(); 
-
-            // Sau 1.5 giây xóa trái tim và cho mèo đi tiếp (không đổi hình)
-            setTimeout(() => {
-                heart.remove();
-                isCatSleeping = false;
-                
-                // Giải phóng mèo, tắt cờ ở với chủ và cho nó đi lung tung lại
-                isCatWithOwner = false; 
-                moveCatRandomly();
-            }, 1500);
-        }
-		
-		function callCatToOwner() {
-            // Nếu mèo đang ở cạnh cô chủ rồi thì ấn vào sẽ không bị lỗi lặp vòng
-            if (isDayEnded || isShopOpen || isCatWithOwner) return;
-            
-            isCatWithOwner = true; // Khóa không cho mèo đi lung tung nữa
-            isCatSleeping = true; // Khóa tạm thời trong 1 giây để mèo chạy đến chân chủ 
-            
-            // Lấy phần tử cô chủ, khung game và bé mèo
-            let ownerEl = document.querySelector('.staff-char');
-            let container = document.getElementById('game-container');
-            let catWrapper = document.getElementById('pet-cat');
-            
-            // Lấy tọa độ thực tế trên màn hình
-            let ownerRect = ownerEl.getBoundingClientRect();
-            let containerRect = container.getBoundingClientRect();
-            
-            // Tính toán vị trí: Nằm bên trái cô chủ 40px và ngang tầm chân
-            let targetX = ownerRect.left - containerRect.left - 40; 
-            let targetY = ownerRect.top - containerRect.top + 30; 
-            
-            // Xoay mặt mèo hướng về bên phải (nhìn cô chủ)
-            catWrapper.style.transform = 'scaleX(-1)';
-            
-            // Lệnh cho mèo chạy tới
-            catWrapper.style.left = targetX + 'px';
-            catWrapper.style.top = targetY + 'px';
-            
-            // Phát tiếng meo 2 lần (lần 2 cách lần đầu 600 mili-giây)
-            playSFX(sfxMeow);
-            //setTimeout(() => { playSFX(sfxMeow); }, 600);
-            
-            // Mèo sẽ đứng chơi với cô chủ 3.5 giây, sau đó lại tự do chạy tiếp
-            setTimeout(() => {
-                if(!isDayEnded) {
-                    isCatSleeping = false;
-                    moveCatRandomly();
-                }
-            }, 3500);
-        }
-		
-		// --- TƯƠNG TÁC GÕ ĐẦU KHÁCH ---
-        let isBonked = false;
-
-                function bonkCustomer() {
-            if (!isWaiting || isDayEnded || isBonked) return;
-            isBonked = true;
-
-            let avatarEl = document.getElementById('customer-avatar');
-            
-            let hammer = document.createElement('div');
-            hammer.className = 'hammer-bonk';
-            hammer.innerText = '🔨';
-            avatarEl.appendChild(hammer);
-            
-            // Phát âm thanh
-            playSFX(sfxBoong); 
-
-            // Sửa 400 thành 500 (0.5 giây) để khớp với nhịp lấy đà mới của búa
-            setTimeout(() => {
-                hammer.remove(); 
-                isBonked = false;
-            }, 500); 
-        }
-
-		
-        window.onload = function() {
-		    if (loadGame()) {
-		        document.getElementById('start-screen').style.display = 'none';
-		        updateUI();
-		        document.getElementById('day-badge').innerText = "Ngày " + currentDay;
-		        
-		        // Kiểm tra tổng số hàng hóa trong kho
-		        let totalItems = Object.values(inv).reduce((sum, qty) => sum + qty, 0);
-		        
-		        if (totalItems > 0) {
-		            // Nếu có đồ -> Bắt đầu chơi tiếp
-		            document.getElementById('bubble').innerHTML = "Chào mừng bạn quay lại tiệm! Đang đón khách...";
-		            hasStartedSelling = true;
-		            startDayTimer();
-		            scheduleNextCustomer(1500);
-		        } else {
-		            // Nếu kho trống (vd: vừa bấm Start xong F5 tải lại trang)
-		            document.getElementById('bubble').innerHTML = `Hãy vào <b>NHẬP HÀNG</b> sắm đồ. Game sẽ bắt đầu khi có nguyên liệu!`;
-		            hasStartedSelling = false;
-		        }
-		    }
-			initCat(); // THÊM DÒNG NÀY ĐỂ KÍCH HOẠT MÈO
-		};
-
-		document.addEventListener("visibilitychange", () => {
-		    if (document.hidden) {
-		        // Khi người chơi out ra tab khác
-		        isTabPaused = true;
-		        bgm.pause();
-		        sfxFry.pause();
-		        if (hasStartedSelling && !isDayEnded) {
-		            document.getElementById('bubble').innerHTML = "⏸️ Game Tạm Dừng...";
-		        }
-		    } else {
-		        // Khi người chơi quay lại tab
-		        isTabPaused = false;
-		        if (isSoundOn) bgm.play().catch(e => console.log(e));
-		        if (fryerState === 1 && isSoundOn) sfxFry.play();
-		        
-		        if (hasStartedSelling && !isDayEnded) {
-		            // SỬA LỖI Ở ĐÂY: Kiểm tra xem có khách đang đứng đợi không
-		            if (isWaiting) {
-		                // Nếu có khách, in lại câu order của khách
-		                document.getElementById('bubble').innerHTML = `"${currentOrder.text}"`;
-		            } else {
-		                // Nếu không có khách, hiện chữ chờ khách mới
-		                document.getElementById('bubble').innerHTML = "Đang dọn bàn đón khách mới...";
-		            }
-		        }
-		    }
-		});
-		
-    </script>
+    <div class="shop-grid">
+      <section class="stage" aria-labelledby="shop-name" id="stage">
+        <img class="shop-art" src="art/shop.webp" alt="" fetchpriority="high">
+        <div class="shop-sign">
+          <span class="sign-ornament" aria-hidden="true"><svg class="icon"><use href="#icon-sparkle"/></svg></span>
+          <h1 id="shop-name"><span>Tiệm ăn vặt</span> <strong>của Aley</strong></h1>
+          <span class="sign-ornament" aria-hidden="true"><svg class="icon"><use href="#icon-sparkle"/></svg></span>
+        </div>
+        <div class="guest" id="guest" hidden>
+          <img id="guest-art" src="art/customers/tuxedo.png" alt="" draggable="false">
+        </div>
+        <button class="aley" id="aley" type="button" data-action="pet" aria-label="Vuốt ve bé mèo" title="Vuốt ve bé mèo">
+          <img src="art/customers/aley.png" alt="" draggable="false">
+        </button>
+        <div class="guest-bubble" id="guest-bubble">
+          <strong id="guest-name">Khách ghé tiệm</strong>
+          <p id="guest-quote">Aley ơi, cho mình gọi món!</p>
+          <ul class="bubble-items" id="bubble-items"></ul>
+          <span class="bubble-total" id="bubble-total"></span>
+        </div>
+        <span class="stage-effect" id="stage-effect" aria-hidden="true"></span>
+      </section>
+
+      <section class="workbench" aria-labelledby="workbench-title" id="workbench">
+        <div class="workbench-header">
+          <h2 id="workbench-title">Bàn chuẩn bị</h2>
+          <div class="station-picker" role="group" aria-label="Chọn khu chế biến">
+            <button type="button" data-station="drink" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-tea"/></svg>Pha chế</button>
+            <button type="button" data-station="fry" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-fry"/></svg>Chiên</button>
+          </div>
+        </div>
+        <div class="workbench-body">
+          <div class="ingredients">
+            <h3>Nguyên liệu <button type="button" class="inline-stock" data-open="stock" aria-label="Mở kho hàng"><svg class="icon" aria-hidden="true"><use href="#icon-basket"/></svg> Nhập thêm</button></h3>
+            <div class="ingredient-grid" id="ingredients"></div>
+          </div>
+          <div class="prep">
+            <div class="prep-controls">
+              <button type="button" class="recipe-picker" id="recipe-picker" data-open="recipes" aria-haspopup="dialog">
+                <span id="prep-art" class="prep-art"></span>
+                <span class="recipe-picker-copy">
+                  <span class="recipe-picker-label">Món đang làm</span>
+                  <strong id="prep-name">Chọn món</strong>
+                </span>
+                <svg class="icon recipe-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+              </button>
+              <button type="button" class="clear-button" id="clear-button" data-action="clear" aria-label="Dọn món đang làm" title="Dọn món đang làm" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+              </button>
+            </div>
+            <ul class="prep-checklist" id="prep-checklist" aria-label="Nguyên liệu cần có"></ul>
+            <div class="fry-timing" id="fry-timing" hidden>
+              <div class="fry-track" aria-hidden="true"><span></span><i id="fry-needle"></i></div>
+              <p id="fry-instruction">Vớt lúc kim vào vùng vàng để nhận tiền boa.</p>
+            </div>
+            <button type="button" class="action-button prepare-button" id="prepare-button" data-action="prepare" disabled>
+              <span id="prepare-label">Chế biến</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </button>
+            <p class="bench-feedback" id="bench-feedback" hidden></p>
+            <button type="button" class="review-tray" id="review-tray" data-action="focus-tray" hidden>Đến khay phục vụ <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ticket" aria-labelledby="order-heading">
+        <div class="ticket-top">
+          <svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>
+          <h2 id="order-heading">Phiếu gọi món</h2>
+          <span class="ticket-number" id="ticket-number">#01</span>
+        </div>
+        <div class="ticket-body">
+          <section class="order-section" aria-label="Món khách gọi">
+            <div class="order-customer"><span id="order-guest">Khách ghé tiệm</span><span id="order-item-count">1 món</span></div>
+            <ul class="order-items" id="order-items"></ul>
+            <div class="order-total"><span>Tổng đơn</span><strong id="order-total">0 ₫</strong></div>
+          </section>
+          <section class="tray-section" aria-labelledby="tray-title">
+            <div class="tray-heading"><h3 id="tray-title">Khay phục vụ</h3><span id="tray-count">0/1</span></div>
+            <div class="tray-slots" id="tray-slots"></div>
+            <p class="status-message" id="feedback" role="status" aria-live="polite">Chọn nguyên liệu để làm món đầu tiên.</p>
+            <button type="button" class="action-button serve-button" id="serve-button" data-action="serve" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><span>Phục vụ</span>
+            </button>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="shop-footer">
+      <button type="button" data-open="help"><svg class="icon" aria-hidden="true"><use href="#icon-keyboard"/></svg><span>Phím tắt</span></button>
+      <button type="button" data-open="journal"><svg class="icon" aria-hidden="true"><use href="#icon-note"/></svg><span>Nhật ký tiệm</span></button>
+    </footer>
+  </main>
+
+  <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2>
+      <button type="button" class="close-button" data-close aria-label="Đóng">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+
+  <template id="help-template">
+    <ol class="help-steps">
+      <li><strong>Đọc phiếu gọi món.</strong> Chọn loại món và cỡ ly trong Thực đơn nếu cần đổi.</li>
+      <li><strong>Chuẩn bị nguyên liệu.</strong> Chọn đủ theo công thức cạnh nút chế biến, rồi bấm từng bước cho đến khi món lên khay.</li>
+      <li><strong>Mời khách dùng món.</strong> Bấm Phục vụ khi khay có đủ món. Ghé Kho hàng khi sắp hết nguyên liệu.</li>
+    </ol>
+    <dl class="shortcut-list">
+      <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Chọn nguyên liệu theo thứ tự</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Chế biến bước tiếp theo</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Phục vụ khi khay đã đủ</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Mở thực đơn</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Mở kho hàng</dd></div>
+    </dl>
+  </template>
+  <noscript><p class="startup-error">Hãy bật JavaScript trong trình duyệt để mở tiệm.</p></noscript>
 </body>
 </html>
