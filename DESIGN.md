@@ -64,7 +64,7 @@ Fraunces dùng cho biển tên, tiêu đề ở quầy và giá trên phiếu. B
 
 ## Layout
 
-Ở màn hình rộng, sân khấu và bàn chuẩn bị nằm bên trái, phiếu và khay phục vụ nằm bên phải. Từ 675 px, cảnh quầy, bàn chuẩn bị và khay xếp dọc. Bong bóng trên điện thoại ghi tên món và tổng tiền ngay cạnh khách.
+Ở màn hình rộng, sân khấu và bàn chuẩn bị nằm bên trái, phiếu và khay phục vụ nằm bên phải. Trên điện thoại dọc, cảnh quầy co giãn theo chiều cao khả dụng để bàn chuẩn bị, khay và nút Phục vụ cùng hiện trên màn hình. Khi xoay ngang, cảnh và khay nằm bên trái, bàn chuẩn bị bên phải. Chạm bong bóng cạnh khách để xem phiếu và lời thoại đầy đủ.
 
 ## Elevation & Depth
 

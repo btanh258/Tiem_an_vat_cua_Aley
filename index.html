@@ -103,6 +103,9 @@
           <p id="guest-quote">Aley ơi, cho mình gọi món!</p>
           <ul class="bubble-items" id="bubble-items"></ul>
           <span class="bubble-total" id="bubble-total"></span>
+          <button type="button" class="bubble-order" id="bubble-order" data-open="order" aria-haspopup="dialog" aria-label="Chi tiết đơn của khách">
+            <svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>
+          </button>
         </div>
         <span class="stage-effect" id="stage-effect" aria-hidden="true"></span>
       </section>
@@ -111,13 +114,13 @@
         <div class="workbench-header">
           <h2 id="workbench-title">Bàn chuẩn bị</h2>
           <div class="station-picker" role="group" aria-label="Chọn khu chế biến">
-            <button type="button" data-station="drink" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-tea"/></svg>Pha chế</button>
-            <button type="button" data-station="fry" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-fry"/></svg>Chiên</button>
+            <button type="button" data-station="drink" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-tea"/></svg><span>Pha chế</span></button>
+            <button type="button" data-station="fry" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-fry"/></svg><span>Chiên</span></button>
           </div>
         </div>
         <div class="workbench-body">
-          <div class="ingredients">
-            <h3>Nguyên liệu <button type="button" class="inline-stock" data-open="stock" aria-label="Mở kho hàng"><svg class="icon" aria-hidden="true"><use href="#icon-basket"/></svg> Nhập thêm</button></h3>
+          <div class="ingredients" role="group" aria-labelledby="ingredients-title">
+            <h3><span id="ingredients-title">Nguyên liệu</span> <button type="button" class="inline-stock" data-open="stock" aria-label="Mở kho hàng"><svg class="icon" aria-hidden="true"><use href="#icon-basket"/></svg> Nhập thêm</button></h3>
             <div class="ingredient-grid" id="ingredients"></div>
           </div>
           <div class="prep">
@@ -143,7 +146,6 @@
               <span id="prepare-label">Chế biến</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </button>
             <p class="bench-feedback" id="bench-feedback" hidden></p>
-            <button type="button" class="review-tray" id="review-tray" data-action="focus-tray" hidden>Đến khay phục vụ <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           </div>
         </div>
       </section>

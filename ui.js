@@ -32,8 +32,9 @@
     bao: 'tuxedo', linh: 'grey', mai: 'ginger', hanh: 'calico', nam: 'cream', an: 'brown'
   };
   const stationNames = { drink: 'Pha chế', fry: 'Món chiên' };
+  const compactIngredientNames = { traChanh: 'Trà chanh', traTac: 'Trà tắc' };
   const dialogTitles = {
-    recipes: 'Thực đơn', stock: 'Kho hàng', help: 'Cách chơi',
+    order: 'Phiếu gọi món', recipes: 'Thực đơn', stock: 'Kho hàng', help: 'Cách chơi',
     journal: 'Nhật ký tiệm', summary: 'Hết ca rồi!', reset: 'Mở lại từ đầu?'
   };
 
@@ -137,6 +138,8 @@
   function renderStatus() {
     setText('shift-label', `Ca ${state.shift} · ${state.shiftName}`);
     setText('shift-count', `${state.served}/${state.goal} đơn`);
+    byId('shift-count').closest('button').setAttribute('aria-label',
+      `Nhật ký và tiến độ ca: ${state.served} trên ${state.goal} đơn`);
     setText('cash', money(state.cash));
     setText('reputation', String(state.reputation));
     const meter = byId('shift-meter');
@@ -177,6 +180,7 @@
     setText('guest-name', customer.name);
     setText('guest-quote', customer.quote);
     setText('bubble-total', money(customer.total));
+    byId('bubble-order').setAttribute('aria-label', `Chi tiết đơn của ${customer.name}`);
     changeList(byId('bubble-items'), customer.items.join('|'), () =>
       customer.items.map(id => element('li', '', recipeById.get(id).name)));
   }
@@ -198,7 +202,11 @@
     const quantity = element('span', 'ingredient-count', String(amount));
     shortcut.setAttribute('aria-hidden', 'true');
     quantity.setAttribute('aria-hidden', 'true');
-    button.append(shortcut, quantity, foodArt(item, 'ingredients'), element('span', 'ingredient-name', item.name));
+    const name = element('span', 'ingredient-name');
+    const shortName = compactIngredientNames[item.id];
+    if (shortName) name.append(element('span', 'ingredient-name-short', shortName));
+    name.append(element('span', shortName ? 'ingredient-name-full' : '', item.name));
+    button.append(shortcut, quantity, foodArt(item, 'ingredients'), name);
     return button;
   }
 
@@ -290,7 +298,7 @@
     const item = recipeById.get(id);
     const plate = element('div', item ? 'tray-slot is-filled' : 'tray-slot');
     if (!item) {
-      plate.append(icon('plate'), element('span', '', 'Đang chờ món'));
+      plate.append(icon('plate'), element('span', 'tray-empty-name', 'Đang chờ món'));
       return plate;
     }
     const remove = control('', 'remove-plate', 'clear', id);
@@ -298,7 +306,7 @@
     remove.title = `Bỏ ${item.name} khỏi khay`;
     remove.setAttribute('aria-label', remove.title);
     remove.append(icon('close'));
-    plate.append(foodArt(item, 'recipes'), element('span', '', item.name), remove);
+    plate.append(foodArt(item, 'recipes'), element('span', 'tray-plate-name', item.name), remove);
     return plate;
   }
 
@@ -327,10 +335,8 @@
     button.disabled = !servingReady();
     button.setAttribute('aria-keyshortcuts', 'Enter');
     const localNote = byId('bench-feedback');
-    const review = byId('review-tray');
     localNote.hidden = type !== 'warning' || Boolean(dialogKind);
     if (!localNote.hidden) setText('bench-feedback', message);
-    review.hidden = !servingReady();
   }
 
   function labelledGroup(title, contents) {
@@ -414,11 +420,23 @@
     ];
   }
 
+  function drawOrderDetails() {
+    const { customer } = state;
+    const quote = element('p', 'dialog-subtitle', `${customer.name}: “${customer.quote}”`);
+    const items = element('ul', 'order-items');
+    items.append(...customer.items.map(id => orderLine(recipeById.get(id))));
+    const total = element('div', 'order-total');
+    total.append(element('span', '', 'Tổng đơn'), element('strong', '', money(customer.total)));
+    return [quote, items, total];
+  }
+
   function renderDialog() {
     if (!dialogKind) return;
     setText('dialog-title', dialogTitles[dialogKind]);
     dialog.querySelector('[data-close]').hidden = dialogKind === 'summary';
-    if (dialogKind === 'recipes') {
+    if (dialogKind === 'order') {
+      changeList(dialogBody, `order:${state.shift}:${state.served}:${state.tray.join(',')}`, drawOrderDetails);
+    } else if (dialogKind === 'recipes') {
       const key = JSON.stringify([dialogKind, state.prep, state.tray, state.shift, currentRecipe()?.id]);
       changeList(dialogBody, key, () => [
         ...(state.prep?.step > 0
@@ -521,8 +539,6 @@
         closeDialog();
         byId('recipe-picker').focus({ preventScroll: true });
       }
-    } else if (action === 'focus-tray') {
-      byId('serve-button').focus();
     } else if (action === 'ask-reset') {
       openDialog('reset');
     } else if (action === 'reset') {

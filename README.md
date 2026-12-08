@@ -8,13 +8,13 @@ Mở một quầy ăn vặt trong hẻm, pha trà chanh mát lạnh và chiên x
 
 ## Vào ca đầu tiên
 
-1. Đọc **Phiếu gọi món** rồi lấy đúng nguyên liệu trong **Bàn chuẩn bị**, kể cả cỡ ly.
+1. Đọc **Phiếu gọi món** rồi lấy đúng nguyên liệu trong **Bàn chuẩn bị**, kể cả cỡ ly. Trên điện thoại, chạm lời gọi món cạnh khách để xem phiếu chi tiết.
 2. Làm theo nút hướng dẫn để pha trà hoặc chiên. Gắp món khi kim vào vùng vàng để nhận thêm tiền boa khi giao đúng đơn. Bạn có thể gắp lúc nào cũng được.
 3. Khi khay đã đủ món theo phiếu, bấm **Phục vụ**. Ghé **Kho hàng** để thêm nguyên liệu và mở **Nhật ký tiệm** để xem mục tiêu, tiền thưởng.
 
 Qua các ca đầu, bạn sẽ mở thêm trà tắc, bò viên, tôm viên và cá nhỏ chiên giòn. Lúc quầy nghỉ tay, thử vuốt ve bé mèo bên cạnh.
 
-Chơi bằng cảm ứng trên điện thoại hoặc bằng chuột và bàn phím trên máy tính. Mục **Phím tắt** ở cuối quầy có danh sách thao tác bàn phím.
+Chơi bằng cảm ứng trên điện thoại hoặc bằng chuột và bàn phím trên máy tính. Mở nút **?** ở đầu quầy để xem cách chơi. Trên máy tính, mục **Phím tắt** ở cuối quầy mở cùng phần hướng dẫn.
 
 ## Chơi offline và lưu tiến độ
 

@@ -22,7 +22,8 @@
     ],
     "breakpoints": [
       { "name": "narrow-bench", "value": "840px" },
-      { "name": "single-column", "value": "675px" }
+      { "name": "compact-portrait", "value": "720px" },
+      { "name": "compact-landscape-height", "value": "500px" }
     ]
   },
   "components": [
