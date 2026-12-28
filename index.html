@@ -6,10 +6,23 @@
   <meta name="theme-color" content="#1b332b">
   <meta name="description" content="Ghé quán của Aley, pha một ly trà chanh và mở tiệm ăn vặt của riêng bạn.">
   <title>Tiệm ăn vặt của Aley</title>
-  <link rel="stylesheet" href="art/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="game.js" defer></script>
-  <script src="ui.js" defer></script>
+  <meta name="apple-mobile-web-app-title" content="Tiệm Aley">
+  <link rel="apple-touch-icon" sizes="180x180" href="art/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="art/icons/favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="art/icons/aley.png">
+  <script>
+    (() => {
+      const forceMobile = new URLSearchParams(location.search).get('view') === 'mobile';
+      const compactViewport = matchMedia('(max-width: 840px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)');
+      const updateLayout = () => document.documentElement.toggleAttribute('data-compact', forceMobile || compactViewport.matches);
+      updateLayout();
+      compactViewport.addEventListener('change', updateLayout);
+    })();
+  </script>
+  <link rel="stylesheet" href="art/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="game.js?v=2" defer></script>
+  <script src="ui.js?v=2" defer></script>
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

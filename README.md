@@ -1,6 +1,6 @@
 # Tiệm ăn vặt của Aley
 
-**[Chơi ngay trên web](https://btanh258.github.io/Tiem_an_vat_cua_Aley/)**
+**[Chơi ngay trên web](https://btanh258.github.io/Tiem_an_vat_cua_Aley/?v=2)** · [Bố cục điện thoại](https://btanh258.github.io/Tiem_an_vat_cua_Aley/?view=mobile&v=2)
 
 Mở một quầy ăn vặt trong hẻm, pha trà chanh mát lạnh và chiên xiên nóng cho những vị khách mèo. Mỗi khách có món quen và câu chuyện riêng. Họ đợi bạn làm món theo nhịp của mình.
 
