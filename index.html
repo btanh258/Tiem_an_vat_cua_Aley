@@ -7,9 +7,9 @@
   <meta name="description" content="Ghé quán của Aley, pha một ly trà chanh và mở tiệm ăn vặt của riêng bạn.">
   <title>Tiệm ăn vặt của Aley</title>
   <meta name="apple-mobile-web-app-title" content="Tiệm Aley">
-  <link rel="apple-touch-icon" sizes="180x180" href="art/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="art/icons/favicon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="art/icons/aley.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="art/icons/apple-touch-icon.png?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="art/icons/favicon.png?v=4">
+  <link rel="icon" type="image/png" sizes="512x512" href="art/icons/aley.png?v=4">
   <script>
     (() => {
       const forceMobile = new URLSearchParams(location.search).get('view') === 'mobile';
@@ -19,10 +19,10 @@
       compactViewport.addEventListener('change', updateLayout);
     })();
   </script>
-  <link rel="stylesheet" href="art/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="game.js?v=2" defer></script>
-  <script src="ui.js?v=2" defer></script>
+  <link rel="stylesheet" href="art/fonts/fonts.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="game.js?v=4" defer></script>
+  <script src="ui.js?v=4" defer></script>
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -108,8 +108,9 @@
         <div class="guest" id="guest" hidden>
           <img id="guest-art" src="art/customers/tuxedo.png" alt="" draggable="false">
         </div>
+        <img class="shop-owner" src="art/customers/shop-owner.png?v=4" alt="Cô chủ Aley" draggable="false">
         <button class="aley" id="aley" type="button" data-action="pet" aria-label="Vuốt ve bé mèo" title="Vuốt ve bé mèo">
-          <img src="art/customers/aley.png" alt="" draggable="false">
+          <img src="art/customers/aley.png?v=4" alt="" draggable="false">
         </button>
         <div class="guest-bubble" id="guest-bubble">
           <strong id="guest-name">Khách ghé tiệm</strong>

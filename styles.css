@@ -212,15 +212,27 @@ img { display: block; max-width: 100%; }
 .sign-ornament { color: var(--gold); font-size: .81rem; }
 
 .guest, .aley { position: absolute; display: block; }
-.guest { left: 55%; bottom: 24.8%; width: 30%; height: 37%; transform: translateX(-50%); pointer-events: none; }
+.guest { left: 45.8%; bottom: 24.8%; width: 20%; height: 36%; transform: translateX(-50%); pointer-events: none; }
 .guest img, .aley img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; image-rendering: pixelated; pointer-events: none; }
 .guest.guest-enter img { animation: customer-arrival 420ms var(--settle) both; }
+.shop-owner {
+  position: absolute;
+  z-index: 1;
+  left: 68%;
+  bottom: 24.6%;
+  width: 28%;
+  height: 43%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
 .aley {
   z-index: 1;
-  left: 75%;
-  bottom: 24.7%;
-  width: 14%;
-  height: 22%;
+  left: 89%;
+  bottom: 24.5%;
+  width: 16%;
+  height: 25%;
   padding: 0;
   transform: translateX(-50%);
   border: 0;
@@ -235,7 +247,7 @@ img { display: block; max-width: 100%; }
   z-index: 2;
   left: 6%;
   bottom: 28%;
-  width: min(36%, 250px);
+  width: min(28%, 250px);
   padding: 12px 15px;
   background: var(--paper-light);
   border-radius: 11px 11px 7px 11px;
@@ -774,16 +786,17 @@ kbd { display: inline-block; padding: 0 4px; border: 1px solid #bea477; border-r
 :where([data-compact]) .shop-sign h1 { font-size: clamp(.9rem, 4vw, 1.32rem); line-height: 1.2; }
 :where([data-compact]) .shop-sign h1 strong { display: inline; font-size: inherit; }
 :where([data-compact]) .sign-ornament { font-size: .56rem; }
-:where([data-compact]) .guest { bottom: 24.3%; left: 56%; width: 37%; height: 43%; min-height: 42px; }
-:where([data-compact]) .aley { left: 79%; width: 22%; height: 22%; min-width: 44px; min-height: 44px; bottom: 24.3%; }
+:where([data-compact]) .guest { bottom: 24.3%; left: 37%; width: 21%; height: 35%; min-height: 42px; }
+:where([data-compact]) .shop-owner { left: 64%; width: 34%; }
+:where([data-compact]) .aley { left: 90%; width: 17%; min-width: 44px; min-height: 44px; }
 :where([data-compact]) .guest-bubble {
-  left: 4%;
+  left: 3%;
   bottom: 27%;
   width: fit-content;
-  min-width: min(112px, 37%);
-  max-width: 38%;
+  min-width: min(95px, 23%);
+  max-width: 24%;
   min-height: 44px;
-  padding: 5px 9px;
+  padding: 5px 7px;
   border-radius: 8px;
 }
 :where([data-compact]) .guest-bubble::after { right: -5px; bottom: 11px; width: 11px; height: 11px; }
@@ -933,7 +946,6 @@ kbd { display: inline-block; padding: 0 4px; border: 1px solid #bea477; border-r
   :where([data-compact]) .shop-grid { gap: 10px; }
   :where([data-compact]) .shop-sign { padding: 6px 16px 8px; }
   :where([data-compact]) .shop-sign h1 strong { display: block; font-size: 1.4em; line-height: 1.03; }
-  :where([data-compact]) .guest { height: 38%; }
   :where([data-compact]) .workbench { padding: clamp(11px, 1.7dvh, 16px); gap: clamp(7px, 1.3dvh, 11px); }
   :where([data-compact]) .ingredient-grid { gap: 6px; }
   :where([data-compact]) .ingredient { min-height: clamp(85px, 11dvh, 108px); }
@@ -946,6 +958,7 @@ kbd { display: inline-block; padding: 0 4px; border: 1px solid #bea477; border-r
 
 @media (max-height: 590px) {
   :where([data-compact]) .guest-bubble { bottom: 18%; }
+  :where([data-compact]) .shop-owner { height: 46%; }
 }
 
 @media (max-width: 349px) and (orientation: portrait) {
@@ -973,9 +986,7 @@ kbd { display: inline-block; padding: 0 4px; border: 1px solid #bea477; border-r
   .workbench { align-self: stretch; align-content: center; }
   .shop-sign { padding: 3px 6px 5px; }
   .shop-sign h1 { font-size: clamp(.85rem, 2.35vw, 1.23rem); }
-  .guest-bubble { left: 3%; bottom: 11%; min-width: min(108px, 43%); max-width: 43%; }
-  .guest { left: 59%; }
-  .aley { left: 82%; }
+  .guest-bubble { bottom: 11%; }
   .ingredient { min-height: 64px; }
   .tray-heading h3 { font-size: .95rem; }
   .tray-section { grid-template-columns: minmax(0, 1fr) minmax(86px, 31%); }
